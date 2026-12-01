@@ -157,4 +157,5 @@ flowchart LR
 - [x] **v2.0.2** desktop-user Electron (`start.sh` drop-root; `CARCARA_REQUIRE_ROOT=0`) (1 Dec 2026)
 - [x] **v2.0.2** Activity console on-demand + Ctrl+' (main IPC) + live stream + light chrome (1 Dec 2026)
 - [x] **v2.0.2** Sobre compact/full-width lead; Software Todas/All; Carcará name/icon (1 Dec 2026)
-- [ ] **v2.0.2** Owner GUI confirm on yavin + package bump/tag `v2.0.2`
+- [x] **v2.0.2** Package bump + tag `v2.0.2` on `main` (1 Dec 2026)
+- [ ] **v2.0.2** Optional: owner GUI confirm on yavin + GitHub Release publish

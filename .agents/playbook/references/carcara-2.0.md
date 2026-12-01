@@ -180,5 +180,5 @@ Harness: `smoke-software.sh` + optional `smoke-elevated.sh` (NOPASSWD scoped sud
 
 ## Status
 
-**v2.0.1 closed.** **v2.0.2** UX largely landed (desktop-user Electron, console on-demand, Ctrl+', Sobre polish) — remaining: yavin GUI confirm + bump/tag. See `memory-bank/TODO.md` + `docs/releases/2.0.2.md`.  
+**v2.0.1 closed.** **v2.0.2 cut** on `main` (package/`tag` `v2.0.2` — desktop-user Electron, console on-demand, Ctrl+', Sobre polish). Optional: yavin GUI confirm + GitHub Release publish for CI artifacts. See `memory-bank/TODO.md` + `docs/releases/2.0.2.md`.  
 Smoke: `smoke:elevated` after one-time `smoke:nopasswd-install` (prefer over pkexec on WSL).

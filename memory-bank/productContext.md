@@ -30,7 +30,7 @@ Secondary: anyone who clones the MIT repo and accepts root risk.
 ### C — Install curated apps (either UI)
 
 **Shipped today:** Wave 2 + **A–C** — see `.agents/idea/softwares.md` (office, passwords, Proton/Nord, Node toolchain, presets, …).  
-**v2.0.2 backlog left:** yavin GUI confirm + version bump/tag — see `memory-bank/TODO.md`.  
+**v2.0.2:** cut on `main`. Optional backlog: yavin GUI confirm + GitHub Release publish — see `memory-bank/TODO.md`.  
 Policy: apt → Flatpak → Snap; vendor deb/AppImage/zip helpers (no curl\|bash).
 
 ### D — Apply dotfiles

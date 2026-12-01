@@ -4,17 +4,17 @@ Last updated: 2026-12-01
 
 ## Current focus
 
-**v2.0.2 in progress** — most UX code landed on `feat/v2.0.2`; await **yavin GUI smoke**, then bump package → tag.
+**v2.0.2 cut on `main`** — package **`2.0.2`**, annotated tag **`v2.0.2`**. Optional: yavin GUI smoke + publish GitHub Release (CI artifacts).
 
 | Surface | State |
 |---------|--------|
-| **2.0** (`carcara-electron/`, package still **`2.0.1`** until cut) | Desktop-user Electron; light shell; on-demand Activity console; Ctrl+' toggle |
+| **2.0** (`carcara-electron/`, **`2.0.2`**) | Desktop-user Electron; light shell; on-demand Activity console; Ctrl+' toggle |
 | **1.x** (`carcara/`) | Install/maintenance **engine** + CLI/fallback (still root) |
-| **Packaging** | `.deb` + AppImage; GHA `release-deb.yml` |
-| **Default branch** | `main` (feature branch: `feat/v2.0.2`) |
+| **Packaging** | `.deb` + AppImage; GHA `release-deb.yml` on Release publish |
+| **Default branch** | `main` |
 | **Smoke** | `smoke:software` + `smoke:elevated` (after `smoke:nopasswd-install`) |
 
-**Next:** Owner confirms GUI on yavin → bump `package.json` → `docs/releases/2.0.2.md` already drafted → commit → annotated `v2.0.2` → GitHub Release.
+**Next (optional):** publish GitHub Release `v2.0.2` for CI packages; confirm GUI on yavin.
 
 ## Session dump — 2026-12-01 (v2.0.2 UX)
 
@@ -73,7 +73,7 @@ Code: `app.ts` (`CONSOLE_DEFAULT_ON`, `consoleSticky`, `consoleHidden`), `activi
 | `design-system/carcara-2-0/pages/app-shell.md` | Rail / console visibility / brand band |
 | `.agents/playbook/references/i18n.md` | Nested locales + `{version}` + rail PT\|EN |
 | `docs/releases/2.0.2.md` | In-progress release notes |
-| `memory-bank/TODO.md` | Inbox (yavin smoke + tag) |
+| `memory-bank/TODO.md` | Inbox (optional yavin smoke + Release publish) |
 
 ## Standing notes (not backlog)
 

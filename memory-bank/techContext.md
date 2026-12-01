@@ -58,7 +58,7 @@ Last updated: 2026-12-01
 - `start.sh` — dual entry (+ Bun PATH + WSL GPU)
 - `old/**` (archive — see playbook `legacy.md`)
 - `cleanup-zone-identifiers.sh`
-- `memory-bank/TODO.md` — inbox (**v2.0.2** cut + yavin smoke)
+- `memory-bank/TODO.md` — inbox (optional yavin smoke + Release publish)
 - `docs/releases/X.Y.Z.md` — per-version release notes (required before tag `vX.Y.Z`)
 
 ## Commands agents use for validation

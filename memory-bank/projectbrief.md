@@ -31,4 +31,4 @@ Maintain a personal, scriptable **Linux workstation toolkit**: Carcará (interac
 5. **Dual entrypoint** — root `./start.sh` chooses Electron 2.0 or terminal 1.x — done.
 6. **Carcará 2.0 alpha UI** — modular Electron shell + helper + license gate + Dotfiles + Zod + i18n + sync-time + Software pagination + **`.deb` / AppImage / Release CI** — **done**.
 7. **v2.0.1 catalog + smoke** — Waves A–C, AppImage, `--live-core` / `--live-extended` / `smoke:elevated` — **done**.
-8. **v2.0.2** — Electron as desktop user; light shell; on-demand Activity console + Ctrl+'; Sobre polish — **code mostly done**; open: yavin GUI confirm + bump/tag (`TODO.md`).
+8. **v2.0.2** — Electron as desktop user; light shell; on-demand Activity console + Ctrl+'; Sobre polish — **cut** (`2.0.2` / tag `v2.0.2` on `main`). Optional: yavin smoke + GitHub Release publish.

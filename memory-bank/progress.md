@@ -95,3 +95,5 @@ Append-only log. Do not delete completed history.
 - [x] **v2.0.2** UX: Ctrl+' via **main** `before-input-event` + Exibir menu + IPC (renderer keydown failed on WSL) (2026-12-01)
 - [x] **v2.0.2** i18n: Sistema tile descs clarified (update/fix/clean/sync) PT+EN (2026-12-01)
 - [x] **v2.0.2** session knowledge dump → memory-bank + playbook `carcara-2.0.md` + app-shell + AGENTS (2026-12-01)
+- [x] **v2.0.2** restored to `main` after accidental revert (PR #7 / `restore/v2.0.2`) (2026-12-01)
+- [x] **v2.0.2** package bump `2.0.1` → `2.0.2` + annotated tag `v2.0.2` (2026-12-01)
