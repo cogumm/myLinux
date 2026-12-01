@@ -191,17 +191,17 @@
   "tile": {
     "update": {
       "title": "Update system",
-      "desc": "update → upgrade → full-upgrade",
+      "desc": "Fetch and install package updates (apt)",
       "confirm": "Update the system (apt update + upgrade + full-upgrade)? Requires privileges."
     },
     "fix": {
       "title": "Repair system",
-      "desc": "Dependencies and configure -a",
+      "desc": "Fix broken packages and unfinished installs",
       "confirm": "Fix broken packages (apt -f + dpkg --configure -a)?"
     },
     "clean": {
       "title": "Clean system",
-      "desc": "Trash, tmp, apt clean and locks",
+      "desc": "Clear trash, apt caches, and free disk space",
       "confirm": "System cleanup (trash, tmp, apt clean/autoclean/autoremove, locks and apt lists)? Requires privileges."
     },
     "ping": {
@@ -210,7 +210,7 @@
     },
     "sync": {
       "title": "Sync clock",
-      "desc": "timedatectl NTP or ntpdate",
+      "desc": "Set the system clock from the internet (NTP)",
       "confirm": "Synchronize the system clock (NTP / ntpdate)? Requires privileges."
     },
     "docker": {

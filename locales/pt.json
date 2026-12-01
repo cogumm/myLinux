@@ -191,17 +191,17 @@
   "tile": {
     "update": {
       "title": "Atualizar sistema",
-      "desc": "update → upgrade → full-upgrade",
+      "desc": "Busca e instala atualizações de pacotes (apt)",
       "confirm": "Atualizar o sistema (apt update + upgrade + full-upgrade)? Requer privilégios."
     },
     "fix": {
       "title": "Correção do sistema",
-      "desc": "Dependências e configure-a",
+      "desc": "Repara pacotes quebrados e instalações incompletas",
       "confirm": "Corrigir pacotes quebrados (apt -f + dpkg --configure -a)?"
     },
     "clean": {
       "title": "Limpeza do sistema",
-      "desc": "Lixeira, tmp, apt clean e locks",
+      "desc": "Remove lixo, caches apt e libera espaço em disco",
       "confirm": "Limpeza do sistema (lixeira, tmp, apt clean/autoclean/autoremove, locks e listas apt)? Requer privilégios."
     },
     "ping": {
@@ -210,7 +210,7 @@
     },
     "sync": {
       "title": "Sincronizar horário",
-      "desc": "timedatectl NTP ou ntpdate",
+      "desc": "Ajusta o relógio do sistema pela internet (NTP)",
       "confirm": "Sincronizar o relógio do sistema (NTP / ntpdate)? Requer privilégios."
     },
     "docker": {
