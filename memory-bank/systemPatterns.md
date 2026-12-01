@@ -1,6 +1,6 @@
 # System patterns — myLinux
 
-Last updated: 2026-11-17
+Last updated: 2026-12-01
 
 ## Architecture (1.x)
 
@@ -19,11 +19,13 @@ startApp.sh
 ```
 ./start.sh --electron (desktop user; drops root→SUDO_USER; WSL GPU flags)   # OR .deb → carcara (pkexec)
   └─ carcara-electron
-       ├─ main.ts → paths, IPC (optional legacy requireRoot if CARCARA_REQUIRE_ROOT=1)
-       ├─ run-helper-node.ts → helper/carcara-helper.sh (+ pkexec env when needed)
+       ├─ main.ts → paths, IPC, before-input-event (Ctrl+' console)
+       ├─ app-menu.ts → Arquivo | Exibir (toggle terminal) | Sobre
+       ├─ run-helper-node.ts → helper (+ pkexec) + chunk/status stream
        │    (dev CLI: bun scripts/run-helper.ts — Bun.$; not required in .deb)
-       ├─ renderer: license-gate → app shell (views + components)
+       ├─ renderer: license-gate → app shell (views + components + Activity console)
        │    rail: Sistema | Software | Dotfiles | Sobre + PT|EN + version pill
+       │    console: always on Sistema; on-demand elsewhere; sticky after runAction
        └─ CARCARA_REPO_ROOT → carcara/ | locales/ | dotfiles/
             ├─ privileged → 1.x scripts (CARCARA_NONINTERACTIVE=1) incl. sync-time
             └─ unprivileged → ping | dotfiles-* (as $SUDO_USER)
@@ -50,7 +52,10 @@ Dotfiles tree is user-space (`dotfiles/apply.sh`); Carcará menus only **invoke*
 13. **Brand version** — pill + `window.title` / `ready.log` = `package.json` `"version"` (`APP_VERSION` / `app.getVersion()`).
 14. **Packaging split** — `electron-builder.yml` next to the Electron app; GHA workflow only orchestrates. Packaged app must not require Bun.
 15. **Maintainer-script macros** — FPM/`electron-builder` eats `${LetterOnly}` in afterInstall; avoid brace macros with letter-only names.
-16. **Release notes + tag** — every Carcará/myLinux version release:
+16. **Activity console visibility** — Sistema always shows; Software/Dotfiles/Sobre hide until `runAction` (then sticky until navigate). CSS `.stage--console-off`. Manual toggle via IPC, not only DOM keydown.
+17. **App shortcuts in main** — Prefer `webContents.before-input-event` + Menu `accelerator` → `webContents.send`; preload single-slot handlers (like `onNavigate`). Renderer-only `keydown` is unreliable on WSL/IBUS/ABNT.
+18. **Sobre stage fill** — flex column: banner + scrollable columns + non-shrinking footer (links). Never `overflow: hidden` on fact cards in a way that clips Licença/Repositório.
+19. **Release notes + tag** — every Carcará/myLinux version release:
     1. Bump `carcara-electron/package.json` `"version"` to `X.Y.Z` (must match the release).
     2. Write **`docs/releases/X.Y.Z.md`** (highlights, install, known limits, links).
     3. Commit that notes file (and any version bump) so HEAD contains the notes.
@@ -71,6 +76,9 @@ Dotfiles tree is user-space (`dotfiles/apply.sh`); Carcará menus only **invoke*
 9. Do not duplicate the software wishlist in `listSoftwares.md` — waves live in `TODO.md`.
 10. Do not move `electron-builder.yml` into `.github/workflows/` — that folder is for Actions only.
 11. Do not hardcode version strings in locales — use `{version}` + interpolate.
+12. Do not assume Activity console is always visible — respect on-demand + `stage--console-off`.
+13. Do not implement global shortcuts only in the renderer on WSL — wire main + menu + IPC.
+14. Tile `desc` strings describe **user outcome**, not raw apt/dpkg flag chains.
 
 ## File creation rules
 
@@ -80,7 +88,7 @@ Dotfiles tree is user-space (`dotfiles/apply.sh`); Carcará menus only **invoke*
 - New agent docs → playbook `references/` or `docs/`.
 - New installer → thin script + 1.x `_menu` + helper allowlist + 2.0 tile + locale keys (both langs).
 - Packaging tweaks → `electron-builder.yml` / `build/deb/` / `paths.ts` / `run-helper-node.ts`; CI → `.github/workflows/release-deb.yml`.
-- New version release → `docs/releases/X.Y.Z.md` + annotated tag `vX.Y.Z` on the commit that includes that file (see pattern 16).
+- New version release → `docs/releases/X.Y.Z.md` + annotated tag `vX.Y.Z` on the commit that includes that file (see pattern 19).
 
 ## Safety pattern
 
