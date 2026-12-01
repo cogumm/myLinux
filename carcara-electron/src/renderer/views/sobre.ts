@@ -61,8 +61,9 @@ export function renderSobre(): HTMLElement {
   hero.height = 72;
   hero.alt = t("app.name");
 
-  const body = el("div", "about__body");
   const lead = el("p", "about__lead", t("sobre.lead"));
+  const banner = el("div", "about__banner");
+  banner.append(hero, lead);
 
   const columns = el("div", "about__columns");
 
@@ -110,6 +111,9 @@ export function renderSobre(): HTMLElement {
     linkRow.append(btn);
   }
 
+  const footer = el("div", "about__footer");
+  footer.append(note, linkRow);
+
   void carcaraApi()
     .getHostInfo?.()
     .then((info) => {
@@ -132,7 +136,6 @@ export function renderSobre(): HTMLElement {
       health.removeAttribute("aria-busy");
     });
 
-  body.append(lead, columns, note, linkRow);
-  about.append(hero, body);
+  about.append(banner, columns, footer);
   return about;
 }

@@ -22,10 +22,16 @@ export type MountOptions = {
   quiet?: boolean;
 };
 
+/** Views that keep the Activity console open without an action. */
+const CONSOLE_DEFAULT_ON = new Set<ViewId>(["sistema"]);
+
 export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
   applyDocumentLang();
 
   let currentView: ViewId = options.view ?? "sistema";
+  let actionBusy = false;
+  /** After a helper run, keep console open on the quiet view until the next navigate. */
+  let consoleSticky = false;
 
   const skip = document.createElement("a");
   skip.className = "skip-link";
@@ -55,6 +61,12 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
   });
   const dialog = createConfirmDialog();
 
+  function syncConsoleVisibility(): void {
+    const show =
+      CONSOLE_DEFAULT_ON.has(currentView) || actionBusy || consoleSticky;
+    console.setVisible(show);
+  }
+
   const ctx: AppContext = {
     appendLog: (text) => console.append(text),
     setStatus: (text, kind) => header.setStatus(text, kind),
@@ -69,6 +81,9 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
         }
       }
 
+      actionBusy = true;
+      consoleSticky = true;
+      syncConsoleVisibility();
       ctx.setBusy(true);
       header.setStatus(t("status.busy"), "busy");
       console.append(`$ carcara ${action}\n`, "cmd");
@@ -103,7 +118,9 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
         console.append(`[erro] ${msg}\n`, "error");
         header.setStatus(t("status.err"), "err");
       } finally {
+        actionBusy = false;
         ctx.setBusy(false);
+        syncConsoleVisibility();
       }
     },
   };
@@ -114,10 +131,13 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
 
   function navigate(id: ViewId): void {
     currentView = id;
+    // Quiet views start without the console; Sistema always shows it.
+    if (!actionBusy) consoleSticky = false;
     const view = getView(id);
     header.setMeta(view.getMeta());
     showPanel(panels, id);
     rail.setActive(id);
+    syncConsoleVisibility();
   }
 
   function onLangChange(lang: Lang): void {

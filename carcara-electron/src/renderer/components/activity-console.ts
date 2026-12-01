@@ -9,6 +9,8 @@ export type ActivityConsoleHandle = {
   root: HTMLElement;
   append: (text: string, kind?: LogKind) => void;
   clear: () => void;
+  setVisible: (visible: boolean) => void;
+  isVisible: () => boolean;
 };
 
 function clampConsoleHeight(px: number): number {
@@ -227,6 +229,33 @@ export function createActivityConsole(
   frame.append(scroll);
   section.append(resize, chrome, frame);
 
+  function ensureHeight(): void {
+    const stage = section.closest(".stage") as HTMLElement | null;
+    const raw = stage?.style.getPropertyValue("--console-h") ?? "";
+    if (Number.parseInt(raw, 10)) return;
+    const stored = readStoredHeight();
+    applyStageConsoleHeight(
+      stored ?? clampConsoleHeight(Math.floor(window.innerHeight * 0.28)),
+    );
+  }
+
+  function setVisible(visible: boolean): void {
+    section.hidden = !visible;
+    const stage = section.closest(".stage") as HTMLElement | null;
+    stage?.classList.toggle("stage--console-off", !visible);
+    if (visible) {
+      ensureHeight();
+      queueMicrotask(() => {
+        scroll.scrollTop = scroll.scrollHeight;
+        syncFade();
+      });
+    }
+  }
+
+  function isVisible(): boolean {
+    return !section.hidden;
+  }
+
   const stored = readStoredHeight();
   if (stored != null) {
     // Defer until .stage exists in the DOM (parent appends after create).
@@ -238,5 +267,5 @@ export function createActivityConsole(
     });
   }
 
-  return { root: section, append, clear };
+  return { root: section, append, clear, setVisible, isVisible };
 }

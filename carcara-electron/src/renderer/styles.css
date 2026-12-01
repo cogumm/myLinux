@@ -345,6 +345,15 @@ button:disabled {
   overflow: hidden;
 }
 
+/* Quiet views (Software / Dotfiles / Sobre) — console off until an action needs it */
+.stage.stage--console-off {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.stage.stage--console-off .console {
+  display: none;
+}
+
 .stage__head {
   display: flex;
   align-items: center;
@@ -754,38 +763,43 @@ button:disabled {
   color: var(--color-muted-foreground);
 }
 
-/* About — compact identity card (no inner scroll) */
+/* About — lead spans remaining width; cards scroll; footer/links never clipped */
 .about {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-md) var(--space-lg);
-  align-items: start;
-  align-content: start;
-  width: 100%;
-  max-width: 56rem;
-  min-height: 0;
-}
-
-.about__hero {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-}
-
-.about__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  min-width: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
   min-height: 0;
+  overflow: hidden;
+}
+
+.about__banner {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.about__hero {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  margin-top: 0.05rem;
 }
 
 .about__lead {
+  flex: 1 1 0%;
   margin: 0;
-  max-width: 62ch;
-  font-size: 0.92rem;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  font-size: 0.9rem;
   line-height: 1.45;
   color: var(--color-foreground);
 }
@@ -793,21 +807,28 @@ button:disabled {
 .about__columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md) var(--space-lg);
+  gap: var(--space-sm) var(--space-md);
+  flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
+  align-content: start;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .about__col {
   min-width: 0;
-  padding: 0.75rem 0.85rem;
+  height: fit-content;
+  padding: 0.55rem 0.7rem;
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: var(--color-card);
+  overflow: visible;
 }
 
 .about__col-title {
-  margin: 0 0 0.55rem;
-  font-size: 0.68rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -817,15 +838,15 @@ button:disabled {
 .about__facts {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 0.75rem;
-  row-gap: 0.35rem;
+  column-gap: 0.65rem;
+  row-gap: 0.28rem;
   align-items: baseline;
   margin: 0;
 }
 
 .about__facts dt {
   margin: 0;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -837,24 +858,40 @@ button:disabled {
 .about__facts dd {
   margin: 0;
   min-width: 0;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--color-foreground);
-  line-height: 1.35;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-.about__note {
+.about__footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 0.35rem;
+}
+
+.about__note,
+.about__note.muted {
   margin: 0;
+  width: 100%;
+  max-width: none;
 }
 
 .about__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin: 0;
+  width: 100%;
+  flex: 0 0 auto;
 }
 
 .about__link {
+  box-sizing: border-box;
   min-height: 34px;
   padding: 0.3rem 0.7rem;
   border-radius: 8px;
@@ -880,17 +917,14 @@ button:disabled {
 }
 
 @media (max-width: 900px) {
-  .about {
-    grid-template-columns: 1fr;
-  }
-
   .about__hero {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
   }
 
   .about__columns {
     grid-template-columns: 1fr;
+    flex: 0 1 auto;
   }
 }
 
@@ -1384,6 +1418,10 @@ button:disabled {
 
   .stage {
     grid-template-rows: auto minmax(0, 1fr) var(--console-h, minmax(120px, 32vh));
+  }
+
+  .stage.stage--console-off {
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .lede {
