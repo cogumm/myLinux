@@ -8,13 +8,13 @@ Last updated: 2026-11-17
 
 | Surface | State |
 |---------|--------|
-| **2.0** (`carcara-electron/`, package **`2.0.1`**) | `./start.sh --electron` as user; `CARCARA_REQUIRE_ROOT` default `0`; sudo → drop to `SUDO_USER` |
+| **2.0** (`carcara-electron/`, package **`2.0.1`**) | Desktop-user Electron; light shell + aligned brand band; `CARCARA_REQUIRE_ROOT` default `0` |
 | **1.x** (`carcara/`) | Install/maintenance **engine** + CLI/fallback (still root) |
 | **Packaging** | `.deb` + AppImage; GHA `release-deb.yml` on Release / `workflow_dispatch` |
 | **Default branch** | `main` |
 | **Smoke** | `smoke:software` + `smoke:elevated` (after one-time `smoke:nopasswd-install`) |
 
-**Next (inbox):** GUI smoke yavin; rail brand height; Software **Todas/All**; resizable activity console — see `memory-bank/TODO.md`. Tag when cutting: bump → `docs/releases/2.0.2.md` → `v2.0.2`.
+**Next (inbox):** GUI smoke yavin — see `memory-bank/TODO.md`. Tag when cutting: bump → `docs/releases/2.0.2.md` → `v2.0.2`.
 
 ## Canonical agent how-to
 

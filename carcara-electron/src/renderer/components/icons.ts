@@ -11,6 +11,11 @@ export const icons = {
     svg(
       `<rect x="4" y="5" width="16" height="14" rx="2" /><path stroke-linecap="round" d="M8 9h8M8 13h5" />`,
     ),
+  /** Software “All / Todas” category — 2×2 app grid. */
+  apps: () =>
+    svg(
+      `<rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" />`,
+    ),
   dotfiles: () =>
     svg(
       `<path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6" />`,

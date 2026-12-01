@@ -11,10 +11,6 @@ Session dump: `memory-bank/activeContext.md`.
 | Track | Open item | Notes |
 |-------|-----------|--------|
 | **2.0.2** | Manual GUI smoke on native Linux | Confirm `./start.sh --electron` on yavin |
-| **2.0.2** | Rail brand height vs stage header | Logo + name + version align with right header band |
-| **2.0.2** | Software category “Todas” / “All” | Filter across all categories |
-| **2.0.2** | Resizable activity/terminal height | User-adjustable bottom console |
-
 **v2.0.1 shipped** (catalog A–C, `.deb`+AppImage+CI, smoke/`smoke:elevated`, i18n, Dotfiles, license).  
 Default branch: **`main`**. Release pattern: `docs/releases/X.Y.Z.md` → commit → tag `vX.Y.Z`.  
 Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md). Before tag: bump `carcara-electron/package.json` → `2.0.2` + owner GUI confirm.
@@ -41,11 +37,15 @@ Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md). Before tag
 
 **Dev entry:** `./start.sh --electron` (no sudo). Accidental `sudo` → drop to `SUDO_USER`.
 
-### UX / Software (scoped — not started)
+### UX / Software
 
-- [ ] Align rail brand block (logo + name + version) to the same height as the stage header band on the right (match top padding / divider with Sistema header)
-- [ ] Software: add category **Todas** / **All** in `carcara-electron/src/renderer/views/software.ts` — filter searches across every category
-- [ ] Activity / “terminal” panel: user-resizable height (drag handle or similar)
+- [x] Align rail brand block (logo + name + version) to the same height as the stage header band on the right (match top padding / divider with Sistema header) — `--shell-head-*` + compact mark
+- [x] Light shell palette (owner): warm rail / white cards / teal+accent tokens in `styles.css`; design-system + playbook/idea/`docs/releases/2.0.2.md` mirrored
+- [x] Activity / terminal: Terminal Replay chrome (vanilla) + copy commands + resizable height (`--console-h`)
+- [x] Activity / terminal: colors matched to light shell (replace Dracula `--term-*`)
+- [x] Activity / terminal: live stream helper stdout/stderr + “awaiting PolicyKit” status line
+- [x] Software: category **Todas** / **All** — aggregates catalog; search filters across every category
+- [x] Linux: app display name **Carcará** (`productName` / `app.setName`) + dock/window icon (256² NativeImage)
 
 ### Other
 
