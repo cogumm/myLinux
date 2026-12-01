@@ -1,4 +1,5 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, ipcMain, nativeImage } from "electron";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -17,6 +18,10 @@ import {
 } from "./paths";
 import { runHelperNode } from "./run-helper-node";
 
+/** Display name in dock/task switcher (package.json name stays carcara-electron). */
+const APP_DISPLAY_NAME = "Carcará";
+app.setName(APP_DISPLAY_NAME);
+
 /** Optional legacy gate. Default off — UI as desktop user; privilege via helper/pkexec. */
 function requireRoot(): void {
   if (!env.CARCARA_REQUIRE_ROOT) return;
@@ -30,16 +35,36 @@ function requireRoot(): void {
   app.exit(1);
 }
 
+/**
+ * Resolve window/dock icon. Ubuntu/GNOME often ignore huge PNGs — resize to 256².
+ */
+function resolveAppIcon(): Electron.NativeImage | undefined {
+  const rendererDir = getRendererDir();
+  const candidates = [
+    path.join(rendererDir, "assets", "logo_moderno_final.png"),
+    path.join(rendererDir, "assets", "logo.png"),
+    path.join(getRepoRoot(), "assets", "img", "logo_moderno_final.png"),
+  ];
+  for (const file of candidates) {
+    if (!existsSync(file)) continue;
+    const raw = nativeImage.createFromPath(file);
+    if (raw.isEmpty()) continue;
+    const sized = raw.resize({ width: 256, height: 256, quality: "best" });
+    return sized.isEmpty() ? raw : sized;
+  }
+  return undefined;
+}
+
 function createWindow(): void {
   const rendererDir = getRendererDir();
-  const logoPath = path.join(rendererDir, "assets", "logo_moderno_final.png");
+  const icon = resolveAppIcon();
   const win = new BrowserWindow({
     width: env.CARCARA_WINDOW_WIDTH,
     height: env.CARCARA_WINDOW_HEIGHT,
     minWidth: env.CARCARA_WINDOW_MIN_WIDTH,
     minHeight: env.CARCARA_WINDOW_MIN_HEIGHT,
     title: nativeT("window.title", { version: app.getVersion() }),
-    icon: logoPath,
+    ...(icon ? { icon } : {}),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
@@ -47,6 +72,10 @@ function createWindow(): void {
       sandbox: true,
     },
   });
+
+  if (icon && process.platform === "linux") {
+    win.setIcon(icon);
+  }
 
   void win.loadFile(path.join(rendererDir, "index.html"));
 }
