@@ -1,4 +1,4 @@
-export type LogKind = "default" | "info" | "error" | "cmd";
+export type LogKind = "default" | "info" | "error" | "cmd" | "ok" | "warn";
 
 function escapeHtml(text: string): string {
   return text
@@ -8,14 +8,22 @@ function escapeHtml(text: string): string {
     .replaceAll('"', "&quot;");
 }
 
-/** Tokenize plain log text into colored spans (Dracula-like). */
+/** Tokenize plain log text into colored spans (Dracula + Terminal Replay tags). */
 export function highlightLogLine(raw: string, kind: LogKind = "default"): string {
   if (kind === "error" || /^\s*\[erro\]/i.test(raw)) {
     return `<span class="tok-err">${escapeHtml(raw)}</span>`;
   }
 
+  if (kind === "warn" || /^\s*\[warn\]/i.test(raw)) {
+    return `<span class="tok-warn">${escapeHtml(raw)}</span>`;
+  }
+
+  if (kind === "ok" || /^\s*\[ok\]/i.test(raw)) {
+    return `<span class="tok-ok">${escapeHtml(raw)}</span>`;
+  }
+
   if (kind === "cmd" || /^\s*\$\s/.test(raw)) {
-    return `<span class="tok-info">${escapeHtml(raw)}</span>`;
+    return `<span class="tok-accent">${escapeHtml(raw)}</span>`;
   }
 
   if (kind === "info") {
@@ -23,7 +31,7 @@ export function highlightLogLine(raw: string, kind: LogKind = "default"): string
   }
 
   if (/^\s*\[exit\s+0\]\s*$/i.test(raw)) {
-    return `<span class="tok-prop">[exit </span><span class="tok-num">0</span><span class="tok-prop">]</span>`;
+    return `<span class="tok-ok">[exit </span><span class="tok-num">0</span><span class="tok-ok">]</span>`;
   }
 
   const exitFail = raw.match(/^(\s*\[exit\s+)(\d+)(\]\s*)$/i);
