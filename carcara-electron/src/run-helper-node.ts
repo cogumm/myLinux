@@ -9,18 +9,6 @@ export type HelperRunResult = {
   stderr: string;
 };
 
-export type HelperChunk = {
-  stream: "stdout" | "stderr";
-  text: string;
-};
-
-export type HelperRunProgress = {
-  /** Fired before spawn when pkexec will prompt for elevation. */
-  onElevating?: () => void;
-  /** Live stdout/stderr chunks (apt progress, script echo, …). */
-  onChunk?: (chunk: HelperChunk) => void;
-};
-
 const UNPRIVILEGED = new Set([
   "ping",
   "dotfiles-dry-run",
@@ -48,12 +36,11 @@ function which(cmd: string): string | null {
 
 /**
  * Privilege bridge without Bun — used by packaged Electron and as fallback.
- * Mirrors `scripts/run-helper.ts` (pkexec when needed). Streams output via `progress`.
+ * Mirrors `scripts/run-helper.ts` (pkexec when needed).
  */
 export function runHelperNode(
   action: string,
   env: NodeJS.ProcessEnv = process.env,
-  progress?: HelperRunProgress,
 ): Promise<HelperRunResult> {
   return new Promise((resolve) => {
     const helper = getHelperScript();
@@ -88,41 +75,26 @@ export function runHelperNode(
             action,
           ]
         : [helper, action];
-
-    if (usePkexec) {
-      progress?.onElevating?.();
-    }
-
     const child = spawn(argv[0], argv.slice(1), {
       env,
       shell: false,
     });
 
-    let stdout = "";
-    let stderr = "";
-
-    const onData =
-      (stream: "stdout" | "stderr") =>
-      (chunk: Buffer): void => {
-        const text = chunk.toString();
-        if (stream === "stdout") stdout += text;
-        else stderr += text;
-        progress?.onChunk?.({ stream, text });
-      };
-
-    child.stdout.on("data", onData("stdout"));
-    child.stderr.on("data", onData("stderr"));
+    let combined = "";
+    const append = (chunk: Buffer): void => {
+      combined += chunk.toString();
+    };
+    child.stdout.on("data", append);
+    child.stderr.on("data", append);
     child.on("error", (err) => {
-      let msg = `${err.message}\n`;
+      combined += `${err.message}\n`;
       if (err.message.includes("ENOENT")) {
-        msg += `Helper missing or not executable: ${helper}\n`;
+        combined += `Helper missing or not executable: ${helper}\n`;
       }
-      stderr += msg;
-      progress?.onChunk?.({ stream: "stderr", text: msg });
-      resolve({ code: 127, stdout, stderr });
+      resolve({ code: 127, stdout: combined, stderr: "" });
     });
     child.on("close", (code) => {
-      resolve({ code, stdout, stderr });
+      resolve({ code, stdout: combined, stderr: "" });
     });
   });
 }

@@ -74,26 +74,9 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
       console.append(`$ carcara ${action}\n`, "cmd");
 
       try {
-        let sawChunk = false;
-        const result = await carcaraApi().runHelper(action, {
-          onStatus: (status) => {
-            if (status.phase === "elevating") {
-              console.append(t("console.awaitingAuth"), "info");
-            }
-          },
-          onChunk: (chunk) => {
-            sawChunk = true;
-            console.append(
-              chunk.text,
-              chunk.stream === "stderr" ? "error" : "default",
-            );
-          },
-        });
-        // Fallback if an older preload did not stream (or empty privileged fail).
-        if (!sawChunk) {
-          if (result.stdout) console.append(result.stdout);
-          if (result.stderr) console.append(result.stderr, "error");
-        }
+        const result = await carcaraApi().runHelper(action);
+        if (result.stdout) console.append(result.stdout);
+        if (result.stderr) console.append(result.stderr, "error");
         const code = result.code ?? 1;
         console.append(`[exit ${code}]\n`);
         if (code === 0) header.setStatus(t("status.ok"), "ok");

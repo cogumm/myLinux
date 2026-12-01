@@ -21,30 +21,30 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#0F766E` | `--color-primary` |
-| On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#0D9488` | `--color-secondary` |
-| On Secondary | `#FFFFFF` | `--color-on-secondary` |
-| Accent/CTA | `#C2410C` | `--color-accent` |
-| On Accent/CTA | `#FFFFFF` | `--color-on-accent` |
-| Background | `#F4F6F5` | `--color-background` |
-| Foreground | `#18232D` | `--color-foreground` |
-| Card | `#FFFFFF` | `--color-card` |
-| Card Foreground | `#18232D` | `--color-card-foreground` |
-| Muted | `#EDF1EF` | `--color-muted` |
-| Muted Foreground | `#5B6872` | `--color-muted-foreground` |
-| Border | `#D9E1DE` | `--color-border` |
-| Destructive | `#B42318` | `--color-destructive` |
+| Primary | `#0D9488` | `--color-primary` |
+| On Primary | `#000000` | `--color-on-primary` |
+| Secondary | `#14B8A6` | `--color-secondary` |
+| On Secondary | `#0F172A` | `--color-on-secondary` |
+| Accent/CTA | `#EA580C` | `--color-accent` |
+| On Accent/CTA | `#000000` | `--color-on-accent` |
+| Background | `#0F172A` | `--color-background` |
+| Foreground | `#F8FAFC` | `--color-foreground` |
+| Card | `#111827` | `--color-card` |
+| Card Foreground | `#F8FAFC` | `--color-card-foreground` |
+| Muted | `#1E293B` | `--color-muted` |
+| Muted Foreground | `#CBD5E1` | `--color-muted-foreground` |
+| Border | `#334155` | `--color-border` |
+| Destructive | `#DC2626` | `--color-destructive` |
 | On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#0F766E` | `--color-ring` |
+| Ring | `#0D9488` | `--color-ring` |
 
-**Color Notes:** Light utility shell (`color-scheme: light`). Warm rail `#FBFAF7` + brand wash `#F8F2E9→#FBFAF7`. Activity console uses the same light family (`--term-*` mint/slate + teal accent). Runtime: `carcara-electron/src/renderer/styles.css`.
+**Color Notes:** Teal focus + action orange [Accent adjusted from #F97316]
 
 ### Typography
 
 - **Heading Font:** Inter
 - **Body Font:** Inter
-- **Mood:** light, warm, technical, precision, clean, premium, developer, professional utility
+- **Mood:** dark, cinematic, technical, precision, clean, premium, developer, professional, high-end utility
 - **Google Fonts:** [Inter + Inter](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap)
 
 **CSS Import:**
@@ -82,8 +82,8 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #C2410C;
-  color: #FFFFFF;
+  background: #EA580C;
+  color: #000000;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -99,8 +99,8 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #0F766E;
-  border: 2px solid #0F766E;
+  color: #0D9488;
+  border: 2px solid #0D9488;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -113,11 +113,10 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ```css
 .card {
-  background: #FFFFFF;
-  border: 1px solid #D9E1DE;
+  background: #0F172A;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   transition: all 200ms ease;
   cursor: pointer;
 }
@@ -140,9 +139,9 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 }
 
 .input:focus {
-  border-color: #0F766E;
+  border-color: #0D9488;
   outline: none;
-  box-shadow: 0 0 0 3px #0F766E20;
+  box-shadow: 0 0 0 3px #0D948820;
 }
 ```
 

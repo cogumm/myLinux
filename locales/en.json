@@ -115,9 +115,7 @@
   },
   "soft": {
     "searchPlaceholder": "Filter apps in this category…",
-    "searchPlaceholderAll": "Search across all categories…",
-    "searchAria": "Search software in this category",
-    "searchAriaAll": "Search software across all categories",
+    "searchAria": "Search software",
     "noMatch": "No apps match this search."
   },
   "dotfiles": {
@@ -218,7 +216,6 @@
     }
   },
   "cat": {
-    "all": "All",
     "development": "Development",
     "games": "Games",
     "social": "Social",
@@ -250,19 +247,12 @@
     "link": "Skip to content"
   },
   "ready": {
-    "log": "$ Carcará {version} ready\n"
+    "log": "$ Carcará {version} ready.\n"
   },
   "console": {
     "title": "Activity",
-    "windowTitle": "Carcará — activity",
     "clear": "Clear",
-    "clearAria": "Clear log",
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyFail": "Failed",
-    "copyAria": "Copy command",
-    "resizeAria": "Drag to resize the terminal",
-    "awaitingAuth": "[info] Waiting for PolicyKit authentication (password)…\n"
+    "clearAria": "Clear log"
   },
   "host": {
     "distro": "Distro",

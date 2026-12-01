@@ -1,6 +1,5 @@
 {
   "name": "carcara-electron",
-  "productName": "Carcará",
   "version": "2.0.1",
   "private": true,
   "description": "Carcará 2.0 — Electron UI over the 1.x install engine (Bun toolchain)",
