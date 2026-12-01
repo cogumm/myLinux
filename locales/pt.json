@@ -238,10 +238,12 @@
     "personalisation": "Personalização",
     "science": "Ciência",
     "security": "Segurança",
-    "empty": "Nenhum app nesta categoria ainda — veja o backlog v2.0.1."
+    "empty": "Nenhum app nesta categoria ainda."
   },
   "native": {
     "file": "Arquivo",
+    "view": "Exibir",
+    "toggleConsole": "Mostrar/ocultar terminal",
     "quit": "Sair",
     "about": "Sobre",
     "aboutItem": "Sobre o projeto"
@@ -262,6 +264,7 @@
     "copyFail": "Falhou",
     "copyAria": "Copiar comando",
     "resizeAria": "Arrastar para redimensionar o terminal",
+    "toggleHint": "Alternar terminal (Ctrl+' · menu Exibir)",
     "awaitingAuth": "[info] Aguardando autenticação PolicyKit (senha)…\n"
   },
   "host": {

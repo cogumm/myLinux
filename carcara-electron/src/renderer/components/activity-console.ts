@@ -52,6 +52,7 @@ export function createActivityConsole(
   const section = document.createElement("section");
   section.className = "console console--replay";
   section.setAttribute("aria-labelledby", "log-title");
+  section.title = t("console.toggleHint");
 
   const resize = document.createElement("button");
   resize.type = "button";

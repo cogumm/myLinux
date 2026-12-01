@@ -7,7 +7,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
-import { installAppMenu } from "./app-menu";
+import { installAppMenu, sendToggleConsole } from "./app-menu";
 import { env } from "./env";
 import { nativeT } from "./native-i18n";
 import { openExternalUrl } from "./open-external";
@@ -76,6 +76,24 @@ function createWindow(): void {
   if (icon && process.platform === "linux") {
     win.setIcon(icon);
   }
+
+  // Main-process shortcut — more reliable than renderer keydown under WSL/IBUS.
+  win.webContents.on("before-input-event", (event, input) => {
+    if (input.type !== "keyDown" || input.isAutoRepeat) return;
+    if (!input.control || input.alt || input.meta || input.shift) return;
+    const { code, key } = input;
+    // Quote/' (requested), Backquote/` (ABNT acute / common terminal key).
+    const match =
+      code === "Quote" ||
+      code === "Backquote" ||
+      key === "'" ||
+      key === '"' ||
+      key === "´" ||
+      key === "`";
+    if (!match) return;
+    event.preventDefault();
+    sendToggleConsole(win);
+  });
 
   void win.loadFile(path.join(rendererDir, "index.html"));
 }
