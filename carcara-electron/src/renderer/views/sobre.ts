@@ -45,24 +45,42 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+function appendFacts(list: HTMLDListElement, rows: Fact[]): void {
+  for (const fact of rows) {
+    list.append(el("dt", undefined, fact.label), el("dd", undefined, fact.value));
+  }
+}
+
+/** Compact identity view — fits stage pane without internal scroll. */
 export function renderSobre(): HTMLElement {
   const about = el("div", "about");
 
   const hero = el("img", "about__hero") as HTMLImageElement;
   hero.src = "assets/logo_moderno_final.png";
-  hero.width = 128;
-  hero.height = 128;
+  hero.width = 72;
+  hero.height = 72;
   hero.alt = t("app.name");
 
   const body = el("div", "about__body");
-
   const lead = el("p", "about__lead", t("sobre.lead"));
-  const list = el("dl", "about__facts");
-  for (const fact of facts()) {
-    list.append(el("dt", undefined, fact.label), el("dd", undefined, fact.value));
-  }
 
-  const note = el("p", "muted", t("sobre.note"));
+  const columns = el("div", "about__columns");
+
+  const product = el("section", "about__col");
+  const productTitle = el("h3", "about__col-title", t("sobre.section.product"));
+  const list = el("dl", "about__facts");
+  appendFacts(list, facts());
+  product.append(productTitle, list);
+
+  const host = el("section", "about__col");
+  const hostTitle = el("h3", "about__col-title", t("sobre.section.host"));
+  const health = el("dl", "about__facts about__facts--host");
+  health.setAttribute("aria-busy", "true");
+  host.append(hostTitle, health);
+
+  columns.append(product, host);
+
+  const note = el("p", "about__note muted", t("sobre.note"));
 
   const linkRow = el("div", "about__links");
   linkRow.setAttribute("role", "list");
@@ -92,14 +110,11 @@ export function renderSobre(): HTMLElement {
     linkRow.append(btn);
   }
 
-  const health = el("dl", "about__facts about__facts--host");
-  health.setAttribute("aria-busy", "true");
-
   void carcaraApi()
     .getHostInfo?.()
     .then((info) => {
       if (!info) return;
-      const rows: Fact[] = [
+      appendFacts(health, [
         { label: t("host.distro"), value: info.distro },
         { label: t("host.arch"), value: info.arch },
         {
@@ -110,17 +125,14 @@ export function renderSobre(): HTMLElement {
           label: t("host.snap"),
           value: info.snap ? t("host.yes") : t("host.no"),
         },
-      ];
-      for (const fact of rows) {
-        health.append(el("dt", undefined, fact.label), el("dd", undefined, fact.value));
-      }
+      ]);
       health.removeAttribute("aria-busy");
     })
     .catch(() => {
       health.removeAttribute("aria-busy");
     });
 
-  body.append(lead, list, health, note, linkRow);
+  body.append(lead, columns, note, linkRow);
   about.append(hero, body);
   return about;
 }

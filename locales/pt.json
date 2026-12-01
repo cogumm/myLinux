@@ -275,6 +275,10 @@
   "sobre": {
     "lead": "Toolkit pessoal de workstation Linux — instaladores, manutenção e dotfiles. A UI 2.0 reutiliza os backends 1.x (apt → Flatpak → Snap).",
     "note": "Muitos scripts precisam de root e alteram o sistema. Revise antes de executar. O autor não se responsabiliza por mau uso.",
+    "section": {
+      "product": "Produto",
+      "host": "Este host"
+    },
     "fact": {
       "product": {
         "label": "Produto",
