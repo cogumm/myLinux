@@ -20,10 +20,14 @@ export type RunHelperListeners = {
   onStatus?: (status: HelperStatusPayload) => void;
 };
 
-/** Single slot so remount (lang switch) does not stack IPC listeners. */
+/** Single slots so remount (lang switch) does not stack IPC listeners. */
 let navigateHandler: ((view: string) => void) | null = null;
+let toggleConsoleHandler: (() => void) | null = null;
 ipcRenderer.on("app:navigate", (_event, view: unknown) => {
   if (typeof view === "string") navigateHandler?.(view);
+});
+ipcRenderer.on("app:toggle-console", () => {
+  toggleConsoleHandler?.();
 });
 
 contextBridge.exposeInMainWorld("carcara", {
@@ -78,5 +82,8 @@ contextBridge.exposeInMainWorld("carcara", {
   quitApp: (): Promise<void> => ipcRenderer.invoke("app:quit"),
   onNavigate: (callback: (view: string) => void): void => {
     navigateHandler = callback;
+  },
+  onToggleConsole: (callback: () => void): void => {
+    toggleConsoleHandler = callback;
   },
 });

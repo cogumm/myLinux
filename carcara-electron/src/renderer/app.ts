@@ -32,6 +32,8 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
   let actionBusy = false;
   /** After a helper run, keep console open on the quiet view until the next navigate. */
   let consoleSticky = false;
+  /** Manual Ctrl+' hide — wins over view defaults until toggle/navigate/action. */
+  let consoleHidden = false;
 
   const skip = document.createElement("a");
   skip.className = "skip-link";
@@ -62,9 +64,24 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
   const dialog = createConfirmDialog();
 
   function syncConsoleVisibility(): void {
+    if (consoleHidden) {
+      console.setVisible(false);
+      return;
+    }
     const show =
       CONSOLE_DEFAULT_ON.has(currentView) || actionBusy || consoleSticky;
     console.setVisible(show);
+  }
+
+  function toggleConsole(): void {
+    if (console.isVisible()) {
+      consoleHidden = true;
+      consoleSticky = false;
+    } else {
+      consoleHidden = false;
+      consoleSticky = true;
+    }
+    syncConsoleVisibility();
   }
 
   const ctx: AppContext = {
@@ -82,6 +99,7 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
       }
 
       actionBusy = true;
+      consoleHidden = false;
       consoleSticky = true;
       syncConsoleVisibility();
       ctx.setBusy(true);
@@ -132,7 +150,10 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
   function navigate(id: ViewId): void {
     currentView = id;
     // Quiet views start without the console; Sistema always shows it.
-    if (!actionBusy) consoleSticky = false;
+    if (!actionBusy) {
+      consoleSticky = false;
+      consoleHidden = false;
+    }
     const view = getView(id);
     header.setMeta(view.getMeta());
     showPanel(panels, id);
@@ -157,7 +178,11 @@ export function mountApp(root: HTMLElement, options: MountOptions = {}): void {
     console.append(t("ready.log", { version: APP_VERSION }), "info");
   }
 
-  carcaraApi().onNavigate?.((view) => {
+  const api = carcaraApi();
+  api.onToggleConsole?.(() => {
+    toggleConsole();
+  });
+  api.onNavigate?.((view) => {
     if (
       view === "sistema" ||
       view === "software" ||

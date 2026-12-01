@@ -1,9 +1,21 @@
 import { BrowserWindow, Menu, type MenuItemConstructorOptions } from "electron";
 import { nativeT } from "./native-i18n";
 
+function focusedWindow(): BrowserWindow | null {
+  return (
+    BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0] ?? null
+  );
+}
+
+/** Notify renderer to toggle the Activity console (Ctrl+'). */
+export function sendToggleConsole(win?: BrowserWindow | null): void {
+  const target = win ?? focusedWindow();
+  target?.webContents.send("app:toggle-console");
+}
+
 /**
- * Native menu — File + About only (no Edit / View / Window / Help chrome).
- * About opens the in-app Sobre view via IPC. Labels follow CARCARA_LANG.
+ * Native menu — File + View + About.
+ * View hosts the terminal toggle accelerator (reliable under WSL/Electron).
  */
 export function installAppMenu(): void {
   const template: MenuItemConstructorOptions[] = [
@@ -12,15 +24,30 @@ export function installAppMenu(): void {
       submenu: [{ role: "quit", label: nativeT("native.quit") }],
     },
     {
+      label: nativeT("native.view"),
+      submenu: [
+        {
+          label: nativeT("native.toggleConsole"),
+          accelerator: "CommandOrControl+'",
+          click: () => sendToggleConsole(),
+        },
+        // Hidden fallback — ABNT/` key often reports as Backquote under WSL.
+        {
+          label: nativeT("native.toggleConsole"),
+          accelerator: "CommandOrControl+`",
+          visible: false,
+          acceleratorWorksWhenHidden: true,
+          click: () => sendToggleConsole(),
+        },
+      ],
+    },
+    {
       label: nativeT("native.about"),
       submenu: [
         {
           label: nativeT("native.aboutItem"),
           click: () => {
-            const win =
-              BrowserWindow.getFocusedWindow() ??
-              BrowserWindow.getAllWindows()[0];
-            win?.webContents.send("app:navigate", "sobre");
+            focusedWindow()?.webContents.send("app:navigate", "sobre");
           },
         },
       ],

@@ -238,10 +238,12 @@
     "personalisation": "Personalisation",
     "science": "Science",
     "security": "Security",
-    "empty": "No apps in this category yet — see the v2.0.1 backlog."
+    "empty": "No apps in this category yet."
   },
   "native": {
     "file": "File",
+    "view": "View",
+    "toggleConsole": "Toggle terminal",
     "quit": "Quit",
     "about": "About",
     "aboutItem": "About this project"
@@ -262,6 +264,7 @@
     "copyFail": "Failed",
     "copyAria": "Copy command",
     "resizeAria": "Drag to resize the terminal",
+    "toggleHint": "Toggle terminal (Ctrl+' · View menu)",
     "awaitingAuth": "[info] Waiting for PolicyKit authentication (password)…\n"
   },
   "host": {

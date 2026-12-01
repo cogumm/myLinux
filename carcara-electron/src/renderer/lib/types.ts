@@ -27,6 +27,7 @@ export type CarcaraApi = {
   ) => Promise<HelperResult>;
   openExternal?: (url: string) => Promise<OpenExternalResult>;
   onNavigate?: (callback: (view: string) => void) => void;
+  onToggleConsole?: (callback: () => void) => void;
   getLicenseText?: () => Promise<string>;
   getLang?: () => Promise<string>;
   getHostInfo?: () => Promise<{
