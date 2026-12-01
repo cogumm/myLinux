@@ -27,25 +27,26 @@
   --font-body: Inter, "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Console Dracula + Terminal Replay accents (live activity log) */
-  --term-bg: #282a36;
-  --term-fg: #f8f8f2;
-  --term-info: #6272a4;
-  --term-ln-fg: #6272a4;
-  --term-ln-bg: #1d2128;
-  --term-frame: #21222c;
-  --term-str: #f1fa8c;
-  --term-num: #bd93f9;
-  --term-bool: #bd93f9;
-  --term-null: #bd93f9;
-  --term-prop: #8be9fd;
-  --term-err: #ed2655;
-  --term-ok: #50fa7b;
-  --term-warn: #ffb86c;
-  --term-accent: #14b8a6;
-  --term-dot-close: #ff5f57;
-  --term-dot-min: #febc2e;
-  --term-dot-max: #28c840;
+  /* Console — light shell harmony (same family as rail/cards; Terminal Replay chrome) */
+  --term-bg: #f7faf9;
+  --term-fg: #18232d;
+  --term-info: #5b6872;
+  --term-ln-fg: #7a8791;
+  --term-ln-bg: #eef2f1;
+  --term-frame: #f0f4f3;
+  --term-border: #d9e1de;
+  --term-str: #0f766e;
+  --term-num: #7c3aed;
+  --term-bool: #7c3aed;
+  --term-null: #7c3aed;
+  --term-prop: #0d9488;
+  --term-err: #b42318;
+  --term-ok: #16723b;
+  --term-warn: #c2410c;
+  --term-accent: #0f766e;
+  --term-dot-close: #e11d48;
+  --term-dot-min: #d97706;
+  --term-dot-max: #16a34a;
   --console-h: minmax(140px, 28vh);
 
   --space-xs: 0.25rem;
@@ -904,7 +905,7 @@ button:disabled {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--term-info) 55%, #1d2128);
+  background: color-mix(in srgb, var(--term-info) 35%, var(--term-ln-bg));
 }
 
 .console__dot--close {
@@ -944,7 +945,7 @@ button:disabled {
 
 .console__clear:hover {
   color: var(--term-fg);
-  background: rgb(98 114 164 / 0.22);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .console__frame {
@@ -953,10 +954,12 @@ button:disabled {
   min-height: 0;
   flex: 1;
   border-radius: 10px;
-  border: 1px solid #14171c;
+  border: 1px solid var(--term-border);
   background: var(--term-bg);
   overflow: hidden;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(24 35 45 / 0.04);
 }
 
 .ghost {
@@ -1056,7 +1059,7 @@ button:disabled {
 .console__copy:hover,
 .console__copy:focus-visible {
   color: var(--term-fg);
-  background: rgb(98 114 164 / 0.28);
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
 }
 
 @media (hover: none) {
@@ -1352,10 +1355,7 @@ button:disabled {
   background: #edf7f5;
 }
 
-.console {
-  border-top-color: #1d2128;
-}
-
+.console,
 .console--replay {
   border-top-color: var(--color-border);
 }
