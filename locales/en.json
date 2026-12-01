@@ -115,7 +115,9 @@
   },
   "soft": {
     "searchPlaceholder": "Filter apps in this category…",
-    "searchAria": "Search software",
+    "searchPlaceholderAll": "Search across all categories…",
+    "searchAria": "Search software in this category",
+    "searchAriaAll": "Search software across all categories",
     "noMatch": "No apps match this search."
   },
   "dotfiles": {
@@ -216,6 +218,7 @@
     }
   },
   "cat": {
+    "all": "All",
     "development": "Development",
     "games": "Games",
     "social": "Social",
