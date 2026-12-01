@@ -4,10 +4,27 @@ export type HelperResult = {
   stderr: string;
 };
 
+export type HelperChunkPayload = {
+  stream: "stdout" | "stderr";
+  text: string;
+};
+
+export type HelperStatusPayload = {
+  phase: "elevating";
+};
+
+export type RunHelperListeners = {
+  onChunk?: (chunk: HelperChunkPayload) => void;
+  onStatus?: (status: HelperStatusPayload) => void;
+};
+
 export type OpenExternalResult = { ok: boolean; error?: string };
 
 export type CarcaraApi = {
-  runHelper: (action: string) => Promise<HelperResult>;
+  runHelper: (
+    action: string,
+    listeners?: RunHelperListeners,
+  ) => Promise<HelperResult>;
   openExternal?: (url: string) => Promise<OpenExternalResult>;
   onNavigate?: (callback: (view: string) => void) => void;
   getLicenseText?: () => Promise<string>;

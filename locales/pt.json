@@ -261,7 +261,8 @@
     "copied": "Copiado",
     "copyFail": "Falhou",
     "copyAria": "Copiar comando",
-    "resizeAria": "Arrastar para redimensionar o terminal"
+    "resizeAria": "Arrastar para redimensionar o terminal",
+    "awaitingAuth": "[info] Aguardando autenticação PolicyKit (senha)…\n"
   },
   "host": {
     "distro": "Distro",

@@ -69,11 +69,23 @@ app.whenReady().then(() => {
   process.env.CARCARA_TEST_HOST = env.CARCARA_TEST_HOST;
   process.env.CARCARA_TEST_COUNT = String(env.CARCARA_TEST_COUNT);
 
-  ipcMain.handle("helper:run", async (_event, action: string) => {
+  ipcMain.handle("helper:run", async (event, action: string) => {
     if (typeof action !== "string" || !/^[a-z][a-z0-9-]*$/.test(action)) {
       return { code: 2, stdout: "", stderr: "invalid action\n" };
     }
-    return runHelperNode(action, process.env);
+    const wc = event.sender;
+    return runHelperNode(action, process.env, {
+      onElevating: () => {
+        if (!wc.isDestroyed()) {
+          wc.send("helper:status", { phase: "elevating" });
+        }
+      },
+      onChunk: (chunk) => {
+        if (!wc.isDestroyed()) {
+          wc.send("helper:chunk", chunk);
+        }
+      },
+    });
   });
 
   ipcMain.handle("shell:openExternal", async (_event, url: string) => {
