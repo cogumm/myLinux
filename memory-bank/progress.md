@@ -88,3 +88,5 @@ Append-only log. Do not delete completed history.
 - [x] **v2.0.2** UX: Activity console `--term-*` retuned to light shell (mint frame/bg, teal accent, shared destructive/warn) (2026-12-01)
 - [x] **v2.0.2** UX: helper IPC live stream (`helper:chunk` / `helper:status` elevating) → Activity console (2026-12-01)
 - [x] **v2.0.2** Linux: `productName`+`app.setName("Carcará")`; dock icon via resized NativeImage 256² (Ubuntu) (2026-12-01)
+- [x] **v2.0.2** UX: Sobre view compact (72px hero, product|host columns); panel overflow disabled for `.about` (2026-12-01)
+- [x] **v2.0.2** UX: Activity console hidden on Software/Dotfiles/Sobre until helper action; Sistema keeps it open (`stage--console-off`) (2026-12-01)

@@ -46,6 +46,7 @@ Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md). Before tag
 - [x] Activity / terminal: live stream helper stdout/stderr + “awaiting PolicyKit” status line
 - [x] Software: category **Todas** / **All** — aggregates catalog; search filters across every category
 - [x] Linux: app display name **Carcará** (`productName` / `app.setName`) + dock/window icon (256² NativeImage)
+- [x] Sobre: compact layout (hero + 2 cols) without inner scroll
 
 ### Other
 
