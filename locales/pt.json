@@ -115,9 +115,7 @@
   },
   "soft": {
     "searchPlaceholder": "Filtrar apps nesta categoria…",
-    "searchPlaceholderAll": "Buscar em todas as categorias…",
-    "searchAria": "Buscar software nesta categoria",
-    "searchAriaAll": "Buscar software em todas as categorias",
+    "searchAria": "Buscar software",
     "noMatch": "Nenhum app corresponde à busca."
   },
   "dotfiles": {
@@ -218,7 +216,6 @@
     }
   },
   "cat": {
-    "all": "Todas",
     "development": "Desenvolvimento",
     "games": "Jogos",
     "social": "Social",
@@ -250,19 +247,12 @@
     "link": "Ir ao conteúdo"
   },
   "ready": {
-    "log": "$ Carcará {version} pronto\n"
+    "log": "$ Carcará {version} pronto.\n"
   },
   "console": {
     "title": "Atividade",
-    "windowTitle": "Carcará — atividade",
     "clear": "Limpar",
-    "clearAria": "Limpar log",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "copyFail": "Falhou",
-    "copyAria": "Copiar comando",
-    "resizeAria": "Arrastar para redimensionar o terminal",
-    "awaitingAuth": "[info] Aguardando autenticação PolicyKit (senha)…\n"
+    "clearAria": "Limpar log"
   },
   "host": {
     "distro": "Distro",

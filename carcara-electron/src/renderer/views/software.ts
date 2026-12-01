@@ -23,23 +23,9 @@ type Category = {
   tiles: TileProps[];
 };
 
-/** Deduplicate tiles by helper action (presets/apps may not repeat). */
-function uniqueTiles(groups: Category[]): TileProps[] {
-  const seen = new Set<string>();
-  const out: TileProps[] = [];
-  for (const cat of groups) {
-    for (const tile of cat.tiles) {
-      if (seen.has(tile.action)) continue;
-      seen.add(tile.action);
-      out.push(tile);
-    }
-  }
-  return out;
-}
-
-/** Snap Store categories + leading **Todas / All** (search across catalog). */
+/** Snap Store category order (https://snapcraft.io/store). */
 function categories(): Category[] {
-  const store: Category[] = [
+  return [
     {
       id: "development",
       titleKey: "cat.development",
@@ -472,16 +458,6 @@ function categories(): Category[] {
       ],
     },
   ];
-
-  return [
-    {
-      id: "all",
-      titleKey: "cat.all",
-      icon: "apps",
-      tiles: uniqueTiles(store),
-    },
-    ...store,
-  ];
 }
 
 function createEmptyCategory(message?: string): HTMLElement {
@@ -524,7 +500,7 @@ export function renderSoftware(): HTMLElement {
   };
 
   const panels = new Map<string, PanelState>();
-  let activeId = "all";
+  let activeId = cats[0]?.id ?? "development";
 
   for (const cat of cats) {
     const wrap = document.createElement("div");
@@ -541,17 +517,6 @@ export function renderSoftware(): HTMLElement {
       panels.set(cat.id, { root: wrap, tiles: cat.tiles, paged });
     }
     pane.append(wrap);
-  }
-
-  function syncSearchChrome(): void {
-    const acrossAll = activeId === "all";
-    search.placeholder = acrossAll
-      ? t("soft.searchPlaceholderAll")
-      : t("soft.searchPlaceholder");
-    search.setAttribute(
-      "aria-label",
-      acrossAll ? t("soft.searchAriaAll") : t("soft.searchAria"),
-    );
   }
 
   function applyFilter(): void {
@@ -579,7 +544,6 @@ export function renderSoftware(): HTMLElement {
       state.root.hidden = catId !== id;
     }
     nav.setActive(id);
-    syncSearchChrome();
     applyFilter();
   }
 

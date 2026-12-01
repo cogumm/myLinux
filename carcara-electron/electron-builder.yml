@@ -1,5 +1,5 @@
 appId: net.cogumm.carcara
-productName: Carcará
+productName: Carcara
 copyright: Copyright (c) 2010–2026 CoGUMm
 artifactName: carcara_${version}_${arch}.${ext}
 
@@ -55,7 +55,6 @@ linux:
     Desktop UI for myLinux. System update, repair, clean, curated software installs,
     and dotfiles. Engine remains the Bash Carcará 1.x backends.
   executableName: carcara
-  # Prefer build/icons when present; PNG source for .deb/.desktop.
   icon: ../assets/img/logo_moderno_final.png
   desktop:
     Name: Carcará
@@ -63,8 +62,7 @@ linux:
     Comment: Update, repair, clean, and install curated apps
     Categories: System;Utility;Settings;
     Terminal: false
-    # Must match Electron productName / app.getName() for GNOME/Ubuntu dock icon.
-    StartupWMClass: Carcará
+    StartupWMClass: Carcara
 
 # Portable build — no afterInstall wrapper. Prefer root or pkexec when launching.
 # .deb remains the primary install path (pkexec launcher via after-install.sh).
