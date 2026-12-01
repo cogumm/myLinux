@@ -85,3 +85,4 @@ Append-only log. Do not delete completed history.
 - [x] **v2.0.2** UX: owner light-shell palette in `styles.css` (warm rail `#FBFAF7`, cards white, primary `#0F766E`, accent `#C2410C`; console Dracula) + docs mirrored (`design-system/carcara-2-0`, playbook, idea, `docs/releases/2.0.2.md`, TODO) (2026-11-17)
 - [x] **v2.0.2** UX: Activity console Terminal Replay adaptation (vanilla; no React Bits) — chrome/dots/inset, prompt+copy, resize handle + `localStorage` height (2026-12-01)
 - [x] **v2.0.2** Software: category **Todas/All** first in nav; unique tiles across catalog; search placeholder switches (2026-12-01)
+- [x] **v2.0.2** UX: Activity console `--term-*` retuned to light shell (mint frame/bg, teal accent, shared destructive/warn) (2026-12-01)

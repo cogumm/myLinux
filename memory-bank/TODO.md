@@ -40,8 +40,9 @@ Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md). Before tag
 ### UX / Software
 
 - [x] Align rail brand block (logo + name + version) to the same height as the stage header band on the right (match top padding / divider with Sistema header) — `--shell-head-*` + compact mark
-- [x] Light shell palette (owner): warm rail / white cards / teal+accent tokens in `styles.css`; Activity console stays Dracula; design-system + playbook/idea/`docs/releases/2.0.2.md` mirrored
+- [x] Light shell palette (owner): warm rail / white cards / teal+accent tokens in `styles.css`; design-system + playbook/idea/`docs/releases/2.0.2.md` mirrored
 - [x] Activity / terminal: Terminal Replay chrome (vanilla) + copy commands + resizable height (`--console-h`)
+- [x] Activity / terminal: colors matched to light shell (replace Dracula `--term-*`)
 - [x] Software: category **Todas** / **All** — aggregates catalog; search filters across every category
 
 ### Other

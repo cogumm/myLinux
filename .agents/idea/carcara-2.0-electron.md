@@ -94,7 +94,7 @@ Shell overrides: [`design-system/carcara-2-0/pages/app-shell.md`](../../design-s
 | Decision | Choice |
 |----------|--------|
 | Skill | `.agents/skills/ui-ux-pro-max` (search + `--design-system --persist`) |
-| Style | **Flat Design** — light utility shell, teal primary `#0F766E`, accent CTA `#C2410C`; console Dracula dark |
+| Style | **Flat Design** — light utility shell, teal primary `#0F766E`, accent CTA `#C2410C`; light activity console |
 | Structure | Sidebar nav + primary pane + activity log (desktop tool, not landing “Product Demo”) |
 | Type | Inter / system-ui (no remote font CDN under Electron CSP) |
 | A11y | Focus rings, keyboard nav, reduced-motion, no emoji-as-icons |

@@ -38,7 +38,7 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 | On Destructive | `#FFFFFF` | `--color-on-destructive` |
 | Ring | `#0F766E` | `--color-ring` |
 
-**Color Notes:** Light utility shell (`color-scheme: light`). Warm rail `#FBFAF7` + brand wash `#F8F2E9→#FBFAF7`. Activity **console stays dark** (Dracula `--term-*`). Runtime: `carcara-electron/src/renderer/styles.css`.
+**Color Notes:** Light utility shell (`color-scheme: light`). Warm rail `#FBFAF7` + brand wash `#F8F2E9→#FBFAF7`. Activity console uses the same light family (`--term-*` mint/slate + teal accent). Runtime: `carcara-electron/src/renderer/styles.css`.
 
 ### Typography
 

@@ -28,4 +28,10 @@
   --color-rail: #fbfaf7;
   --color-brand-wash-start: #f8f2e9;
   --color-brand-wash-end: #fbfaf7;
+
+  /* Activity console (light; mirrors renderer styles.css --term-*) */
+  --term-bg: #f7faf9;
+  --term-fg: #18232d;
+  --term-frame: #f0f4f3;
+  --term-accent: #0f766e;
 }

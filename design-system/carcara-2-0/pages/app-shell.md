@@ -2,7 +2,7 @@
 
 > Overrides `MASTER.md` for the Electron desktop utility (not a marketing landing).
 
-**Style:** Flat Design · **Light** shell · warm rail · dark Activity console  
+**Style:** Flat Design · **Light** shell · warm rail · light Activity console (shell-matched)  
 **Skill:** `ui-ux-pro-max`  
 **Runtime CSS:** `carcara-electron/src/renderer/styles.css` (tokens mirrored in `tokens.css` / `tokens.json`)  
 **Agent ops:** `.agents/playbook/references/carcara-2.0.md`
@@ -28,7 +28,7 @@
 - One job per view: Sistema = maintenance (incl. sync clock); Software = installs; Dotfiles = `$HOME` apply; Sobre = identity.
 - Software catalog: leading **Todas / All** + Snap Store **19 categories**; search in All spans the whole catalog; **6 tiles per page** + Anterior/Próxima; empty cats show muted placeholder.
 - Software layout: category column fills stage height (scroll inside); tiles use **`auto-fit`** so few cards expand across the pane (not tiny left-aligned stubs).
-- Activity log is always visible (source of truth for apt/flatpak/snap) — **Dracula dark** console on the light shell, Terminal Replay chrome (window dots + inset frame), copy on commands, **user-resizable** height (`--console-h`, persisted).
+- Activity log is always visible (source of truth for apt/flatpak/snap) — light console matched to shell tokens, Terminal Replay chrome (window dots + inset frame), copy on commands, **user-resizable** height (`--console-h`, persisted).
 - No marketing “Product Demo + Features” section order from MASTER.
 
 ## Interaction
@@ -56,4 +56,4 @@
 
 ## Palette (shell)
 
-See `MASTER.md` / `tokens.css`. Do not reintroduce the old dark `#0F172A` / `#111827` shell without owner ask — console `--term-*` remains dark by design.
+See `MASTER.md` / `tokens.css`. Do not reintroduce the old dark `#0F172A` / `#111827` shell without owner ask. Console `--term-*` follows the light shell (not Dracula).
