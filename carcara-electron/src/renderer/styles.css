@@ -27,18 +27,26 @@
   --font-body: Inter, "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Console Dracula: terminal escuro preservado como área funcional */
+  /* Console Dracula + Terminal Replay accents (live activity log) */
   --term-bg: #282a36;
   --term-fg: #f8f8f2;
   --term-info: #6272a4;
   --term-ln-fg: #6272a4;
   --term-ln-bg: #1d2128;
+  --term-frame: #21222c;
   --term-str: #f1fa8c;
   --term-num: #bd93f9;
   --term-bool: #bd93f9;
   --term-null: #bd93f9;
   --term-prop: #8be9fd;
   --term-err: #ed2655;
+  --term-ok: #50fa7b;
+  --term-warn: #ffb86c;
+  --term-accent: #14b8a6;
+  --term-dot-close: #ff5f57;
+  --term-dot-min: #febc2e;
+  --term-dot-max: #28c840;
+  --console-h: minmax(140px, 28vh);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -329,7 +337,7 @@ button:disabled {
 /* Stage */
 .stage {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) minmax(140px, 28vh);
+  grid-template-rows: auto minmax(0, 1fr) var(--console-h, minmax(140px, 28vh));
   min-width: 0;
   min-height: 0;
   height: 100%;
@@ -825,41 +833,108 @@ button:disabled {
   line-height: 1.45;
 }
 
-/* Console / terminal */
+/* Console / terminal — Terminal Replay chrome (vanilla adaptation) */
 .console {
   display: flex;
   flex-direction: column;
   min-height: 0;
   border-top: 1px solid var(--color-border);
-  background: var(--term-bg);
+  background: var(--term-frame);
   color: var(--term-fg);
 }
 
-.console__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.45rem 0.75rem 0.45rem 0;
-  background: var(--term-ln-bg);
-  border-bottom: 1px solid #14171c;
+.console--replay {
+  position: relative;
+  border-radius: 0;
+  padding: 0 0.55rem 0.55rem;
 }
 
-.console__bar h2 {
+.console__resize {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 8px;
+  cursor: ns-resize;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.console__resize::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin: 2px auto 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--term-info) 55%, transparent);
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.console__resize:hover::after,
+.console__resize:focus-visible::after,
+.console.is-resizing .console__resize::after {
+  opacity: 1;
+}
+
+.console.is-resizing {
+  user-select: none;
+}
+
+.console__chrome {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.1rem;
+  padding: 0.4rem 0.35rem 0.45rem;
+}
+
+.console__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 0.2rem;
+}
+
+.console__dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--term-info) 55%, #1d2128);
+}
+
+.console__dot--close {
+  background: var(--term-dot-close);
+}
+
+.console__dot--min {
+  background: var(--term-dot-min);
+}
+
+.console__dot--max {
+  background: var(--term-dot-max);
+}
+
+.console__title {
   margin: 0;
-  padding-left: 3.5rem;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--term-info);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .console__clear {
   min-height: 28px;
-  margin-right: 0.5rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -868,8 +943,20 @@ button:disabled {
 }
 
 .console__clear:hover {
-  color: var(--term-info);
-  background: rgb(98 114 164 / 0.18);
+  color: var(--term-fg);
+  background: rgb(98 114 164 / 0.22);
+}
+
+.console__frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  border-radius: 10px;
+  border: 1px solid #14171c;
+  background: var(--term-bg);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
 }
 
 .ghost {
@@ -888,20 +975,37 @@ button:disabled {
 }
 
 .console__scroll {
+  position: relative;
   flex: 1;
   overflow: auto;
   min-height: 0;
   background: var(--term-bg);
   font-family: var(--font-mono);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.7;
   color: var(--term-fg);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 100%);
+  mask-size: 100% 100%;
+}
+
+.console:not(.is-scrolled) .console__scroll {
+  mask-image: none;
 }
 
 .console__row {
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
-  min-height: 1.55em;
+  align-items: start;
+  min-height: 1.7em;
+}
+
+.console__row--cmd {
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+}
+
+.console__row--cmd:hover .console__copy,
+.console__row--cmd:focus-within .console__copy {
+  opacity: 1;
 }
 
 .console__ln {
@@ -914,9 +1018,62 @@ button:disabled {
 }
 
 .console__code {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
   padding: 0 0.85rem;
   white-space: pre-wrap;
   word-break: break-word;
+  min-width: 0;
+}
+
+.console__prompt {
+  flex-shrink: 0;
+  color: var(--term-accent);
+  font-weight: 700;
+}
+
+.console__cmd-text {
+  min-width: 0;
+}
+
+.console__copy {
+  opacity: 0;
+  margin: 0.1rem 0.45rem 0 0;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--term-info);
+  background: color-mix(in srgb, var(--term-ln-bg) 80%, transparent);
+  transition: opacity var(--ease), color var(--ease), background var(--ease);
+}
+
+.console__copy:hover,
+.console__copy:focus-visible {
+  color: var(--term-fg);
+  background: rgb(98 114 164 / 0.28);
+}
+
+@media (hover: none) {
+  .console__copy {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console__scroll {
+    mask-image: none;
+  }
+
+  .console__resize::after,
+  .console__copy {
+    transition: none;
+  }
 }
 
 .tok-info {
@@ -942,6 +1099,18 @@ button:disabled {
 
 .tok-err {
   color: var(--term-err);
+}
+
+.tok-ok {
+  color: var(--term-ok);
+}
+
+.tok-warn {
+  color: var(--term-warn);
+}
+
+.tok-accent {
+  color: var(--term-accent);
 }
 
 /* License gate (1.x Zenity checkbox parity) */
@@ -1151,7 +1320,7 @@ button:disabled {
   }
 
   .stage {
-    grid-template-rows: auto minmax(0, 1fr) minmax(120px, 32vh);
+    grid-template-rows: auto minmax(0, 1fr) var(--console-h, minmax(120px, 32vh));
   }
 
   .lede {
@@ -1185,6 +1354,10 @@ button:disabled {
 
 .console {
   border-top-color: #1d2128;
+}
+
+.console--replay {
+  border-top-color: var(--color-border);
 }
 
 @media (max-width: 720px) {

@@ -251,8 +251,14 @@
   },
   "console": {
     "title": "Activity",
+    "windowTitle": "Carcará — activity",
     "clear": "Clear",
-    "clearAria": "Clear log"
+    "clearAria": "Clear log",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Failed",
+    "copyAria": "Copy command",
+    "resizeAria": "Drag to resize the terminal"
   },
   "host": {
     "distro": "Distro",

@@ -251,8 +251,14 @@
   },
   "console": {
     "title": "Atividade",
+    "windowTitle": "Carcará — atividade",
     "clear": "Limpar",
-    "clearAria": "Limpar log"
+    "clearAria": "Limpar log",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFail": "Falhou",
+    "copyAria": "Copiar comando",
+    "resizeAria": "Arrastar para redimensionar o terminal"
   },
   "host": {
     "distro": "Distro",
