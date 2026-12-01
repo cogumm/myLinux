@@ -43,6 +43,7 @@ Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md). Before tag
 - [x] Light shell palette (owner): warm rail / white cards / teal+accent tokens in `styles.css`; design-system + playbook/idea/`docs/releases/2.0.2.md` mirrored
 - [x] Activity / terminal: Terminal Replay chrome (vanilla) + copy commands + resizable height (`--console-h`)
 - [x] Activity / terminal: colors matched to light shell (replace Dracula `--term-*`)
+- [x] Activity / terminal: live stream helper stdout/stderr + “awaiting PolicyKit” status line
 - [x] Software: category **Todas** / **All** — aggregates catalog; search filters across every category
 
 ### Other

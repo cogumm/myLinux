@@ -28,7 +28,7 @@
 - One job per view: Sistema = maintenance (incl. sync clock); Software = installs; Dotfiles = `$HOME` apply; Sobre = identity.
 - Software catalog: leading **Todas / All** + Snap Store **19 categories**; search in All spans the whole catalog; **6 tiles per page** + Anterior/Próxima; empty cats show muted placeholder.
 - Software layout: category column fills stage height (scroll inside); tiles use **`auto-fit`** so few cards expand across the pane (not tiny left-aligned stubs).
-- Activity log is always visible (source of truth for apt/flatpak/snap) — light console matched to shell tokens, Terminal Replay chrome (window dots + inset frame), copy on commands, **user-resizable** height (`--console-h`, persisted).
+- Activity log is always visible (source of truth for apt/flatpak/snap) — light console matched to shell tokens, Terminal Replay chrome, **live helper stream** (IPC chunks) + PolicyKit waiting hint, copy on commands, **user-resizable** height (`--console-h`, persisted).
 - No marketing “Product Demo + Features” section order from MASTER.
 
 ## Interaction
