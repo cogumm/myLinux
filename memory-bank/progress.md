@@ -97,3 +97,4 @@ Append-only log. Do not delete completed history.
 - [x] **v2.0.2** session knowledge dump → memory-bank + playbook `carcara-2.0.md` + app-shell + AGENTS (2026-12-01)
 - [x] **v2.0.2** restored to `main` after accidental revert (PR #7 / `restore/v2.0.2`) (2026-12-01)
 - [x] **v2.0.2** package bump `2.0.1` → `2.0.2` + annotated tag `v2.0.2` (2026-12-01)
+- [x] **v2.0.2** GitHub Release published; CI attached `carcara_2.0.2_amd64.deb` + AppImage (2026-12-01)

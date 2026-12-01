@@ -158,4 +158,4 @@ flowchart LR
 - [x] **v2.0.2** Activity console on-demand + Ctrl+' (main IPC) + live stream + light chrome (1 Dec 2026)
 - [x] **v2.0.2** Sobre compact/full-width lead; Software Todas/All; Carcará name/icon (1 Dec 2026)
 - [x] **v2.0.2** Package bump + tag `v2.0.2` on `main` (1 Dec 2026)
-- [ ] **v2.0.2** Optional: owner GUI confirm on yavin + GitHub Release publish
+- [x] **v2.0.2** Owner GUI confirm + GitHub Release publish (`.deb` + AppImage) (1 Dec 2026)

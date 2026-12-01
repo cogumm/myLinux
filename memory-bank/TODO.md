@@ -10,11 +10,10 @@ Session dump: `memory-bank/activeContext.md`.
 
 | Track | Open item | Notes |
 |-------|-----------|--------|
-| **2.0.2** | Optional: GUI smoke on yavin | Confirm `./start.sh --electron` post-tag |
-| **2.0.2** | GitHub Release publish | Tag `v2.0.2` cut; publish Release so CI attaches artifacts |
+| — | _(inbox empty for 2.0.2 cut)_ | Next ideas go below |
 
-**v2.0.2 code on `main`** (package **`2.0.2`**, tag `v2.0.2`).  
-Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md).
+**v2.0.2 shipped on `main`** — package/tag **`2.0.2`**; Release + CI artifacts published.  
+Release: https://github.com/cogumm/myLinux/releases/tag/v2.0.2 · notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md).
 
 ## v2.0.2 — inbox
 
@@ -27,8 +26,8 @@ Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md).
 - [x] `start.sh` drop-root + session env; bare root errors
 - [x] `CARCARA_REQUIRE_ROOT` default `0`
 - [x] Package bump + tag `v2.0.2` (2026-12-01)
-- [ ] Optional: owner confirms GUI on native Linux (yavin)
-- [ ] Publish GitHub Release for CI artifacts
+- [x] Owner confirms GUI on native Linux (yavin)
+- [x] Publish GitHub Release + CI `.deb` / AppImage (2026-12-01)
 
 **Dev entry:** `./start.sh --electron` (no sudo).
 

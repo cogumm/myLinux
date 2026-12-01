@@ -4,17 +4,17 @@ Last updated: 2026-12-01
 
 ## Current focus
 
-**v2.0.2 cut on `main`** — package **`2.0.2`**, annotated tag **`v2.0.2`**. Optional: yavin GUI smoke + publish GitHub Release (CI artifacts).
+**v2.0.2 shipped** — package/tag **`v2.0.2`** on `main`; GitHub Release published with `.deb` + AppImage.
 
 | Surface | State |
 |---------|--------|
 | **2.0** (`carcara-electron/`, **`2.0.2`**) | Desktop-user Electron; light shell; on-demand Activity console; Ctrl+' toggle |
 | **1.x** (`carcara/`) | Install/maintenance **engine** + CLI/fallback (still root) |
-| **Packaging** | `.deb` + AppImage; GHA `release-deb.yml` on Release publish |
+| **Packaging** | Release assets: `carcara_2.0.2_amd64.deb` + AppImage |
 | **Default branch** | `main` |
 | **Smoke** | `smoke:software` + `smoke:elevated` (after `smoke:nopasswd-install`) |
 
-**Next (optional):** publish GitHub Release `v2.0.2` for CI packages; confirm GUI on yavin.
+**Next:** new inbox items in `TODO.md` when you start the next slice.
 
 ## Session dump — 2026-12-01 (v2.0.2 UX)
 
