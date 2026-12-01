@@ -1,10 +1,10 @@
 # Active context — myLinux
 
-Last updated: 2026-11-17
+Last updated: 2026-12-01
 
 ## Current focus
 
-**v2.0.2 in progress** — Electron UI as desktop user (code landed; await yavin GUI confirm).
+**v2.0.2 in progress** — Electron UI as desktop user (code landed; await yavin GUI confirm). Activity console is on-demand for Software/Dotfiles/Sobre.
 
 | Surface | State |
 |---------|--------|
