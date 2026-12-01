@@ -141,10 +141,10 @@ flowchart LR
 - [x] Renderer modular: `views/{sistema,software,sobre}.ts` + reusable `components/` (Bun IIFE bundle) — 17 de Novembro de 2026
 - [x] Port system actions (update / fix / clean) through helper → 1.x scripts (17 de Novembro de 2026)
 - [x] Port software categories / installers through helper (17 de Novembro de 2026)
-- [x] Terminal theme (Dracula + JetBrains Mono + line highlight); brand rail polish; Software category rail (17 de Novembro de 2026)
+- [x] Terminal theme (JetBrains Mono + highlight); later retuned to **light** `--term-*` (supersedes early Dracula) (17 Nov / 1 Dec 2026)
 - [x] Sobre from README + WSL-safe `openExternal`; `ping` unprivileged (no pkexec noise) (17 de Novembro de 2026)
 - [x] Session knowledge consolidated in playbook + memory-bank (17 de Novembro de 2026)
-- [x] Root gate for 2.0 UI + live Sistema smoke-test (update/fix/clean exit 0) (17 de Novembro de 2026)
+- [x] Root gate for 2.0 UI (later **default off** in v2.0.2 — desktop user) + live Sistema smoke (17 Nov / 1 Dec 2026)
 - [x] Env: `.env.example` + Zod/`dotenv` (`src/env.ts`) wired to main + helper (17 de Novembro de 2026)
 - [x] Dotfiles rail + helper `dotfiles-*` → `apply.sh` as `$SUDO_USER` (17 de Novembro de 2026)
 - [x] License gate (1.x parity: checkbox Continuar before shell) (17 de Novembro de 2026)
@@ -154,3 +154,7 @@ flowchart LR
 - [x] Live baseline `--live-core` on owner machine (sudo + `PATH=$PATH`) — 17 de Novembro de 2026
 - [x] Broader `--live-extended` + passwordless `smoke:elevated` (sudoers; WSL-friendly) — 17 de Novembro de 2026
 - [x] Document dual entry in root README + `carcara-electron/README.md` (alpha)
+- [x] **v2.0.2** desktop-user Electron (`start.sh` drop-root; `CARCARA_REQUIRE_ROOT=0`) (1 Dec 2026)
+- [x] **v2.0.2** Activity console on-demand + Ctrl+' (main IPC) + live stream + light chrome (1 Dec 2026)
+- [x] **v2.0.2** Sobre compact/full-width lead; Software Todas/All; Carcará name/icon (1 Dec 2026)
+- [ ] **v2.0.2** Owner GUI confirm on yavin + package bump/tag `v2.0.2`

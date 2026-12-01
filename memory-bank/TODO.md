@@ -1,6 +1,6 @@
 # TODO — myLinux inbox
 
-Last updated: 2026-11-17
+Last updated: 2026-12-01
 
 Unscheduled ideas (promote into active work deliberately).  
 Canonical product ideas: `.agents/idea/mylinux.md`, `.agents/idea/carcara-2.0-electron.md`.  
@@ -11,42 +11,37 @@ Session dump: `memory-bank/activeContext.md`.
 | Track | Open item | Notes |
 |-------|-----------|--------|
 | **2.0.2** | Manual GUI smoke on native Linux | Confirm `./start.sh --electron` on yavin |
-**v2.0.1 shipped** (catalog A–C, `.deb`+AppImage+CI, smoke/`smoke:elevated`, i18n, Dotfiles, license).  
-Default branch: **`main`**. Release pattern: `docs/releases/X.Y.Z.md` → commit → tag `vX.Y.Z`.  
-Release notes: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md). Before tag: bump `carcara-electron/package.json` → `2.0.2` + owner GUI confirm.
+| **2.0.2** | Cut release | Bump `carcara-electron` → `2.0.2` → commit → tag `v2.0.2` → GitHub Release |
+
+**v2.0.1 shipped.** Default branch: **`main`**. Feature work: `feat/v2.0.2`.  
+Release notes draft: [`docs/releases/2.0.2.md`](../docs/releases/2.0.2.md).
 
 ## v2.0.2 — inbox
 
 ### Electron as desktop user (not root) — host report yavin
 
-**Symptom** (`sudo ./start.sh --electron` on a normal Linux GUI session):
+**Target design:**
 
-- `Authorization required, but no authorization protocol specified`
-- D-Bus: `Could not parse server address: Unknown address type`
-- GPU: `libGLESv2.so` → *Permissão negada*; `XGetWindowAttributes failed`
+- [x] Electron / `bun run dev` as desktop user (never UID 0 for GUI)
+- [x] Privilege only on helper + `pkexec`
+- [x] `start.sh` drop-root + session env; bare root errors
+- [x] `CARCARA_REQUIRE_ROOT` default `0`
+- [ ] Smoke: owner confirms GUI on native Linux (yavin)
 
-**Cause:** `start.sh` `run_electron` elevates the whole Electron/`bun run dev` process to root (1.x-style). Root lacks the user’s X cookie / session bus; GPU libs under the user’s `node_modules` are not readable/executable as expected. WSL XAUTHORITY salvage in `start.sh` does not cover native Linux desktops.
+**Dev entry:** `./start.sh --electron` (no sudo).
 
-**Target design (v2.0.2):**
+### UX / Software / console (landed 2026-12-01)
 
-- [x] Run Electron / `bun run dev` as the **invoking desktop user** (`SUDO_USER` or plain user) — never as UID 0 for the GUI
-- [x] Keep privilege only on the **helper** path (`pkexec` / allowlisted `run-helper`) for apt/install/fix/clean — same model as packaged `.deb`
-- [x] Change `start.sh`: drop elevate-for-electron; if started with `sudo`, re-exec as `SUDO_USER` with session env (`DISPLAY` / `XAUTHORITY` / …)
-- [x] Docs/UX: `./start.sh --electron` (no sudo); error if bare root; README / playbook / idea updated; `CARCARA_REQUIRE_ROOT` default `0`
-- [ ] Smoke: owner confirms GUI on native Linux (yavin); keep `smoke:elevated` for backends only
-
-**Dev entry:** `./start.sh --electron` (no sudo). Accidental `sudo` → drop to `SUDO_USER`.
-
-### UX / Software
-
-- [x] Align rail brand block (logo + name + version) to the same height as the stage header band on the right (match top padding / divider with Sistema header) — `--shell-head-*` + compact mark
-- [x] Light shell palette (owner): warm rail / white cards / teal+accent tokens in `styles.css`; design-system + playbook/idea/`docs/releases/2.0.2.md` mirrored
-- [x] Activity / terminal: Terminal Replay chrome (vanilla) + copy commands + resizable height (`--console-h`)
-- [x] Activity / terminal: colors matched to light shell (replace Dracula `--term-*`)
-- [x] Activity / terminal: live stream helper stdout/stderr + “awaiting PolicyKit” status line
-- [x] Software: category **Todas** / **All** — aggregates catalog; search filters across every category
-- [x] Linux: app display name **Carcará** (`productName` / `app.setName`) + dock/window icon (256² NativeImage)
-- [x] Sobre: compact layout (hero + 2 cols) without inner scroll
+- [x] Rail brand band ↔ `stage__head` (`--shell-head-*`)
+- [x] Light shell palette + light Activity console (`--term-*`)
+- [x] Terminal Replay chrome (vanilla) + resize + copy
+- [x] Live helper stream + PolicyKit awaiting hint
+- [x] Console **on-demand** on Software/Dotfiles/Sobre; always on Sistema
+- [x] **Ctrl+'** toggle (main `before-input-event` + Exibir menu; `` Ctrl+` `` fallback)
+- [x] Software **Todas/All**
+- [x] Linux name **Carcará** + 256² icon
+- [x] Sobre compact / full-width lead / footer not clipped
+- [x] Sistema tile descriptions clarified (PT/EN)
 
 ### Other
 

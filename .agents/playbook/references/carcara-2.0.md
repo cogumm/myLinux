@@ -3,7 +3,7 @@
 Canonical plan: `.agents/idea/carcara-2.0-electron.md`  
 Design: `design-system/carcara-2-0/` (`MASTER.md`, `pages/app-shell.md`, `tokens.css`)  
 Skill: `.agents/skills/ui-ux-pro-max`  
-Memory dump: `memory-bank/activeContext.md` (session 17 Nov 2026)
+Memory dump: `memory-bank/activeContext.md` (session 1 Dec 2026 — console on-demand + Ctrl+')
 
 ## Entry
 
@@ -72,24 +72,41 @@ src/native-i18n.ts     # main-process nested locale flatten + `{version}`
 |-------|------|
 | Style | Flat Design, **light** shell; primary `#0F766E`, accent `#C2410C`; warm rail; Activity console light + live helper stream + Terminal Replay chrome |
 | Brand | `assets/img/logo_moderno_final.png`; wordmark + **version pill** = `package.json` `"version"`; `window.title` / `ready.log` use `{version}` |
+| Linux name/icon | `productName` / `app.setName("Carcará")`; dock icon NativeImage **256²** (GNOME) |
 | Rail | Sistema / Software / **Dotfiles** / Sobre; footer PT\|EN + `MIT · 2010–YYYY · cogumm.net` |
 | Lang | Env `CARCARA_LANG` default; rail switch → `localStorage` `carcara.lang` + remount |
-| Tiles | Resting = neutral border; **hover** = teal left inset + primary border (no permanent orange outline) |
-| Software | Snap Store **19 categories** → **paged** tiles (6/page); empty = `cat.empty` |
+| Tiles | Resting = neutral border; **hover** = teal left inset + primary border; `desc` = plain-language outcome (not raw apt flags) |
+| Software | Leading **Todas/All** + Snap Store **19 categories** → **paged** tiles (6/page); empty = `cat.empty` |
 | Confirms | `<dialog>` before mutating helper actions |
-| Terminal | Dracula-like; JetBrains Mono 13px (local woff2); line numbers; stdout+stderr merged chronologically |
-| Sobre | Nested locale facts (`sobre.fact.*.label/.value`); allowlisted external links |
+| Terminal | Light `--term-*` (shell-matched); JetBrains Mono; line numbers; live `helper:chunk` + elevating hint; resize `--console-h` |
+| Console visibility | **Always on** Sistema; **hidden** Software/Dotfiles/Sobre until `runAction` (sticky until navigate). CSS `.stage--console-off` |
+| Console toggle | **Ctrl+'** (`` Ctrl+` `` fallback) via main `before-input-event` + menu **Exibir** → IPC `app:toggle-console` — **not** renderer-only keydown (WSL/IBUS/ABNT) |
+| Sobre | Banner (hero+full-width lead) → product\|host columns → footer note+links (`flex-shrink: 0`); no clipped buttons |
 | License | Full-screen gate before shell (`license-gate.ts`) |
 
 When changing visuals: run skill `--design-system`; read `pages/app-shell.md` first.
 
+## Activity console (implementation)
+
+```
+runAction / Ctrl+' / Exibir menu
+  → consoleSticky / consoleHidden in app.ts
+  → activity-console.setVisible()
+  → stage class stage--console-off when hidden
+```
+
+- Preload: single-slot `onToggleConsole` (same pattern as `onNavigate`) — remount-safe.
+- Streaming: `run-helper-node` emits chunks; preload listeners; renderer appends live.
+- PolicyKit password UI stays **outside** the app; console only shows the awaiting-auth locale line.
+
 ## Privilege / WSL
 
-- App runs as **root**. When already root, helper skips `pkexec`.
+- **GUI = desktop user** (`CARCARA_REQUIRE_ROOT` default `0`). Helper elevates with `pkexec` when needed. Already-root → helper skips `pkexec`.
 - **Unprivileged helper actions** (no pkexec): `ping`, `dotfiles-*` (always target real user `$HOME` via `$SUDO_USER`).
 - **External URLs (Sobre):** allowlist in `main.ts`; WSL → PowerShell `Start-Process`, then `cmd start`, then `shell.openExternal`; else copy URL.
-- Electron as root: `--no-sandbox`. WSL: also `--disable-gpu` / `--disable-dev-shm-usage` + `LIBGL_ALWAYS_SOFTWARE=1` (start.sh) to cut DRI3/MESA noise.
-- Native menubar: **Arquivo → Sair**, **Sobre → Sobre o projeto** (IPC → view Sobre).
+- WSL Electron flags (start.sh): `--no-sandbox --disable-gpu --disable-dev-shm-usage` + `LIBGL_ALWAYS_SOFTWARE=1`.
+- Native menubar: **Arquivo → Sair**, **Exibir → Mostrar/ocultar terminal** (`CommandOrControl+'`), **Sobre → Sobre o projeto** (IPC → view Sobre).
+- Prefer `smoke:elevated` over pkexec interactive on WSL (no polkit agent/TTY).
 
 ## Helper allowlist
 
@@ -163,5 +180,5 @@ Harness: `smoke-software.sh` + optional `smoke-elevated.sh` (NOPASSWD scoped sud
 
 ## Status
 
-**v2.0.1 closed.** Next work lands in `memory-bank/TODO.md` under **v2.0.2**.  
+**v2.0.1 closed.** **v2.0.2** UX largely landed (desktop-user Electron, console on-demand, Ctrl+', Sobre polish) — remaining: yavin GUI confirm + bump/tag. See `memory-bank/TODO.md` + `docs/releases/2.0.2.md`.  
 Smoke: `smoke:elevated` after one-time `smoke:nopasswd-install` (prefer over pkexec on WSL).

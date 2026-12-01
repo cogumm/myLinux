@@ -61,13 +61,14 @@ Act as a **Linux systems analysis & development** specialist:
 ## Known debt / standing notes (do not paper over)
 
 - Legacy `old/scripts/*.sh` — obsolete stacks / unsafe defaults; **archive only**
-- Wave 1–2 done; Wave 3 cancelled; product UI is Electron **2.0.1** (closed) — next inbox **v2.0.2** in `memory-bank/TODO.md`
+- Wave 1–2 done; Wave 3 cancelled; product UI is Electron **2.0.1** (closed) — **v2.0.2** UX mostly landed; open: yavin GUI confirm + bump/tag (`memory-bank/TODO.md`)
+- Activity console: on-demand on Software/Dotfiles/Sobre; Ctrl+' via **main** + Exibir menu (not renderer-only) — see playbook `carcara-2.0.md`
 - Smoke: `smoke:elevated` after `smoke:nopasswd-install` (prefer over pkexec on WSL)
 - Never bare `sudo bun` — `secure_path` drops `~/.bun/bin`
 - `electron-builder.yml` under `carcara-electron/` only — not `.github/workflows/`
 - FPM afterInstall: avoid `${LetterOnly}` macros
 - 1.x i18n flatten needs **python3**
-- Default git branch: **`main`**
+- Default git branch: **`main`** (work branch often `feat/v2.0.2`)
 
 ## Project guidance
 

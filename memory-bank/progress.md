@@ -91,3 +91,7 @@ Append-only log. Do not delete completed history.
 - [x] **v2.0.2** UX: Sobre view compact (72px hero, product|host columns); panel overflow disabled for `.about` (2026-12-01)
 - [x] **v2.0.2** UX: Activity console hidden on Software/Dotfiles/Sobre until helper action; Sistema keeps it open (`stage--console-off`) (2026-12-01)
 - [x] **v2.0.2** UX: Activity console toggle **Ctrl+'** (2026-12-01)
+- [x] **v2.0.2** UX: Sobre lead full-width + footer/links never clipped; denser cards; columns scroll (2026-12-01)
+- [x] **v2.0.2** UX: Ctrl+' via **main** `before-input-event` + Exibir menu + IPC (renderer keydown failed on WSL) (2026-12-01)
+- [x] **v2.0.2** i18n: Sistema tile descs clarified (update/fix/clean/sync) PT+EN (2026-12-01)
+- [x] **v2.0.2** session knowledge dump → memory-bank + playbook `carcara-2.0.md` + app-shell + AGENTS (2026-12-01)
