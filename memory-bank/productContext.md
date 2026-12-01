@@ -1,6 +1,6 @@
 # Product context — myLinux
 
-Last updated: 2026-11-17
+Last updated: 2026-12-01
 
 ## Users
 
@@ -19,17 +19,18 @@ Secondary: anyone who clones the MIT repo and accepts root risk.
 
 ### B — Maintain / install via Carcará 2.0
 
-1. `./start.sh --electron` (dev needs Bun; desktop user) **or** install `carcara_*.deb` and run `carcara` (pkexec wrapper; **no Bun at runtime**)
+1. `./start.sh --electron` (dev needs Bun; **desktop user**, no sudo) **or** install `carcara_*.deb` and run `carcara` (pkexec wrapper; **no Bun at runtime**)
 2. License gate (same terms as 1.x) — checkbox Continuar or Sair
 3. Rail: **Sistema** · **Software** · **Dotfiles** · **Sobre** + **PT|EN** + version pill (`package.json`)
-4. Confirm dialog → helper → activity console (Dracula terminal)
-5. Engine is still 1.x backends; UI never invents package policy
-6. Releases: GitHub Release tag `vX.Y.Z` → CI attaches amd64 `.deb`
+4. Confirm dialog → helper → Activity console (light Terminal Replay; live stream)
+5. Console: always on **Sistema**; hidden on Software/Dotfiles/Sobre until an action; **Ctrl+'** toggles (or Exibir menu)
+6. Engine is still 1.x backends; UI never invents package policy
+7. Releases: GitHub Release tag `vX.Y.Z` → CI attaches amd64 `.deb` + AppImage
 
 ### C — Install curated apps (either UI)
 
 **Shipped today:** Wave 2 + **A–C** — see `.agents/idea/softwares.md` (office, passwords, Proton/Nord, Node toolchain, presets, …).  
-**Backlog (v2.0.2):** Electron UI as desktop user (not root) — see `memory-bank/TODO.md`.  
+**v2.0.2 backlog left:** yavin GUI confirm + version bump/tag — see `memory-bank/TODO.md`.  
 Policy: apt → Flatpak → Snap; vendor deb/AppImage/zip helpers (no curl\|bash).
 
 ### D — Apply dotfiles
@@ -49,10 +50,12 @@ Policy: apt → Flatpak → Snap; vendor deb/AppImage/zip helpers (no curl\|bash
 - License gate every launch (1.x Zenity / 2.0 license-gate) — same `license` file
 - Root warning + disclaimer (1.x header; 2.0 Sobre + confirms)
 - Prefer confirmations before destructive clean/repair (UI dialog; no terminal y/N when already root)
-- Logs remain source of truth (Atividade merges stdout/stderr in order)
+- Logs remain source of truth (Atividade merges stdout/stderr in order; live IPC chunks)
+- Activity console is not permanent chrome on browse-only views — appear when work runs or user toggles
 - Brand-first rail (logo + Carcará + **package version** pill); window title / ready log use `{version}` from the same source
-- Flat Design tokens from `ui-ux-pro-max` — do not freestyle a new palette
+- Flat Design tokens from `ui-ux-pro-max` — light shell (runtime `styles.css`); do not freestyle a new palette without updating `design-system/carcara-2-0/`
 - Tile hover = teal accent bar; orange only on confirm CTAs
+- Tile descriptions speak plain language (what happens), not apt jargon alone
 
 ## Non-goals
 

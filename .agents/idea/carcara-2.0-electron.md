@@ -17,7 +17,7 @@ Ship **Carcará 2.0** as a desktop app with a modern UI using **Electron**.
 | Repo layout | Sibling app: **`carcara-electron/`** (do not nest under Bash `carcara/`) |
 | Toolchain | **[Bun](https://bun.sh/docs)** — install, scripts, and Shell (`$`) bridge ([runtime/shell](https://bun.sh/docs/runtime/shell)) |
 | UI kit | **Vanilla** HTML/CSS + TypeScript renderer (no React for first ship) |
-| UI/UX | Skill **`ui-ux-pro-max`** → `design-system/carcara-2-0/` (Flat Design, dark utility) |
+| UI/UX | Skill **`ui-ux-pro-max`** → `design-system/carcara-2-0/` (Flat Design, light utility shell) |
 | Privilege | UI as **desktop user**; helper allowlist + **pkexec** for apt/install/fix/clean (`CARCARA_REQUIRE_ROOT=1` legacy only) |
 | Packaging | `.deb` + AppImage via `electron-builder` + GHA on Release |
 | Engine | **Reuse** `carcara/app/config/install_backends.sh` and existing system/app scripts — never reimplement apt/flatpak/snap in the renderer |
@@ -94,7 +94,7 @@ Shell overrides: [`design-system/carcara-2-0/pages/app-shell.md`](../../design-s
 | Decision | Choice |
 |----------|--------|
 | Skill | `.agents/skills/ui-ux-pro-max` (search + `--design-system --persist`) |
-| Style | **Flat Design** — dark utility, teal primary `#0D9488`, accent CTA `#EA580C` |
+| Style | **Flat Design** — light utility shell, teal primary `#0F766E`, accent CTA `#C2410C`; light activity console |
 | Structure | Sidebar nav + primary pane + activity log (desktop tool, not landing “Product Demo”) |
 | Type | Inter / system-ui (no remote font CDN under Electron CSP) |
 | A11y | Focus rings, keyboard nav, reduced-motion, no emoji-as-icons |
@@ -141,10 +141,10 @@ flowchart LR
 - [x] Renderer modular: `views/{sistema,software,sobre}.ts` + reusable `components/` (Bun IIFE bundle) — 17 de Novembro de 2026
 - [x] Port system actions (update / fix / clean) through helper → 1.x scripts (17 de Novembro de 2026)
 - [x] Port software categories / installers through helper (17 de Novembro de 2026)
-- [x] Terminal theme (Dracula + JetBrains Mono + line highlight); brand rail polish; Software category rail (17 de Novembro de 2026)
+- [x] Terminal theme (JetBrains Mono + highlight); later retuned to **light** `--term-*` (supersedes early Dracula) (17 Nov / 1 Dec 2026)
 - [x] Sobre from README + WSL-safe `openExternal`; `ping` unprivileged (no pkexec noise) (17 de Novembro de 2026)
 - [x] Session knowledge consolidated in playbook + memory-bank (17 de Novembro de 2026)
-- [x] Root gate for 2.0 UI + live Sistema smoke-test (update/fix/clean exit 0) (17 de Novembro de 2026)
+- [x] Root gate for 2.0 UI (later **default off** in v2.0.2 — desktop user) + live Sistema smoke (17 Nov / 1 Dec 2026)
 - [x] Env: `.env.example` + Zod/`dotenv` (`src/env.ts`) wired to main + helper (17 de Novembro de 2026)
 - [x] Dotfiles rail + helper `dotfiles-*` → `apply.sh` as `$SUDO_USER` (17 de Novembro de 2026)
 - [x] License gate (1.x parity: checkbox Continuar before shell) (17 de Novembro de 2026)
@@ -154,3 +154,7 @@ flowchart LR
 - [x] Live baseline `--live-core` on owner machine (sudo + `PATH=$PATH`) — 17 de Novembro de 2026
 - [x] Broader `--live-extended` + passwordless `smoke:elevated` (sudoers; WSL-friendly) — 17 de Novembro de 2026
 - [x] Document dual entry in root README + `carcara-electron/README.md` (alpha)
+- [x] **v2.0.2** desktop-user Electron (`start.sh` drop-root; `CARCARA_REQUIRE_ROOT=0`) (1 Dec 2026)
+- [x] **v2.0.2** Activity console on-demand + Ctrl+' (main IPC) + live stream + light chrome (1 Dec 2026)
+- [x] **v2.0.2** Sobre compact/full-width lead; Software Todas/All; Carcará name/icon (1 Dec 2026)
+- [ ] **v2.0.2** Owner GUI confirm on yavin + package bump/tag `v2.0.2`

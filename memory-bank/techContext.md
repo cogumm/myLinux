@@ -1,6 +1,6 @@
 # Tech context — myLinux
 
-Last updated: 2026-11-17
+Last updated: 2026-12-01
 
 ## Runtime
 
@@ -39,10 +39,12 @@ Last updated: 2026-11-17
 - `carcara-electron/build/deb/after-install.sh` — `/usr/bin/carcara` pkexec wrapper
 - `.github/workflows/release-deb.yml` — Release published → attach `carcara_*_amd64.deb`
 - `carcara-electron/helper/carcara-helper.sh` — allowlist; honors `CARCARA_REPO_ROOT`
-- `carcara-electron/src/{main,preload,open-external,app-menu}.ts`
+- `carcara-electron/src/{main,preload,open-external,app-menu}.ts` — menu Exibir + `before-input-event` → `app:toggle-console`
 - `carcara-electron/src/renderer/{main,app,views,components,lib}/`
-- `carcara-electron/src/renderer/lib/{i18n,flatten-locale,version}.ts`
-- `carcara-electron/src/renderer/components/{paged-tiles,pager,lang-switch,license-gate}.ts`
+- `carcara-electron/src/renderer/app.ts` — navigate, `runAction`, console sticky/hidden policy
+- `carcara-electron/src/renderer/components/{activity-console,paged-tiles,pager,lang-switch,license-gate}.ts`
+- `carcara-electron/src/renderer/lib/{i18n,flatten-locale,version,log-highlight}.ts`
+- `carcara-electron/src/renderer/views/sobre.ts` — banner / columns / footer flex
 - `design-system/carcara-2-0/`
 - `assets/img/` — shared brand images
 - `carcara-electron/assets/fonts/JetBrainsMono-Regular.woff2`
@@ -56,7 +58,7 @@ Last updated: 2026-11-17
 - `start.sh` — dual entry (+ Bun PATH + WSL GPU)
 - `old/**` (archive — see playbook `legacy.md`)
 - `cleanup-zone-identifiers.sh`
-- `memory-bank/TODO.md` — **v2.0.1** catalog waves
+- `memory-bank/TODO.md` — inbox (**v2.0.2** cut + yavin smoke)
 - `docs/releases/X.Y.Z.md` — per-version release notes (required before tag `vX.Y.Z`)
 
 ## Commands agents use for validation

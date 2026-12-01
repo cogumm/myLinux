@@ -115,7 +115,9 @@
   },
   "soft": {
     "searchPlaceholder": "Filtrar apps nesta categoria…",
-    "searchAria": "Buscar software",
+    "searchPlaceholderAll": "Buscar em todas as categorias…",
+    "searchAria": "Buscar software nesta categoria",
+    "searchAriaAll": "Buscar software em todas as categorias",
     "noMatch": "Nenhum app corresponde à busca."
   },
   "dotfiles": {
@@ -189,17 +191,17 @@
   "tile": {
     "update": {
       "title": "Atualizar sistema",
-      "desc": "update → upgrade → full-upgrade",
+      "desc": "Busca e instala atualizações de pacotes (apt)",
       "confirm": "Atualizar o sistema (apt update + upgrade + full-upgrade)? Requer privilégios."
     },
     "fix": {
       "title": "Correção do sistema",
-      "desc": "Dependências e configure-a",
+      "desc": "Repara pacotes quebrados e instalações incompletas",
       "confirm": "Corrigir pacotes quebrados (apt -f + dpkg --configure -a)?"
     },
     "clean": {
       "title": "Limpeza do sistema",
-      "desc": "Lixeira, tmp, apt clean e locks",
+      "desc": "Remove lixo, caches apt e libera espaço em disco",
       "confirm": "Limpeza do sistema (lixeira, tmp, apt clean/autoclean/autoremove, locks e listas apt)? Requer privilégios."
     },
     "ping": {
@@ -208,7 +210,7 @@
     },
     "sync": {
       "title": "Sincronizar horário",
-      "desc": "timedatectl NTP ou ntpdate",
+      "desc": "Ajusta o relógio do sistema pela internet (NTP)",
       "confirm": "Sincronizar o relógio do sistema (NTP / ntpdate)? Requer privilégios."
     },
     "docker": {
@@ -216,6 +218,7 @@
     }
   },
   "cat": {
+    "all": "Todas",
     "development": "Desenvolvimento",
     "games": "Jogos",
     "social": "Social",
@@ -235,10 +238,12 @@
     "personalisation": "Personalização",
     "science": "Ciência",
     "security": "Segurança",
-    "empty": "Nenhum app nesta categoria ainda — veja o backlog v2.0.1."
+    "empty": "Nenhum app nesta categoria ainda."
   },
   "native": {
     "file": "Arquivo",
+    "view": "Exibir",
+    "toggleConsole": "Mostrar/ocultar terminal",
     "quit": "Sair",
     "about": "Sobre",
     "aboutItem": "Sobre o projeto"
@@ -247,12 +252,20 @@
     "link": "Ir ao conteúdo"
   },
   "ready": {
-    "log": "$ Carcará {version} pronto.\n"
+    "log": "$ Carcará {version} pronto\n"
   },
   "console": {
     "title": "Atividade",
+    "windowTitle": "Carcará — atividade",
     "clear": "Limpar",
-    "clearAria": "Limpar log"
+    "clearAria": "Limpar log",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFail": "Falhou",
+    "copyAria": "Copiar comando",
+    "resizeAria": "Arrastar para redimensionar o terminal",
+    "toggleHint": "Alternar terminal (Ctrl+' · menu Exibir)",
+    "awaitingAuth": "[info] Aguardando autenticação PolicyKit (senha)…\n"
   },
   "host": {
     "distro": "Distro",
@@ -265,6 +278,10 @@
   "sobre": {
     "lead": "Toolkit pessoal de workstation Linux — instaladores, manutenção e dotfiles. A UI 2.0 reutiliza os backends 1.x (apt → Flatpak → Snap).",
     "note": "Muitos scripts precisam de root e alteram o sistema. Revise antes de executar. O autor não se responsabiliza por mau uso.",
+    "section": {
+      "product": "Produto",
+      "host": "Este host"
+    },
     "fact": {
       "product": {
         "label": "Produto",

@@ -115,7 +115,9 @@
   },
   "soft": {
     "searchPlaceholder": "Filter apps in this category…",
-    "searchAria": "Search software",
+    "searchPlaceholderAll": "Search across all categories…",
+    "searchAria": "Search software in this category",
+    "searchAriaAll": "Search software across all categories",
     "noMatch": "No apps match this search."
   },
   "dotfiles": {
@@ -189,17 +191,17 @@
   "tile": {
     "update": {
       "title": "Update system",
-      "desc": "update → upgrade → full-upgrade",
+      "desc": "Fetch and install package updates (apt)",
       "confirm": "Update the system (apt update + upgrade + full-upgrade)? Requires privileges."
     },
     "fix": {
       "title": "Repair system",
-      "desc": "Dependencies and configure -a",
+      "desc": "Fix broken packages and unfinished installs",
       "confirm": "Fix broken packages (apt -f + dpkg --configure -a)?"
     },
     "clean": {
       "title": "Clean system",
-      "desc": "Trash, tmp, apt clean and locks",
+      "desc": "Clear trash, apt caches, and free disk space",
       "confirm": "System cleanup (trash, tmp, apt clean/autoclean/autoremove, locks and apt lists)? Requires privileges."
     },
     "ping": {
@@ -208,7 +210,7 @@
     },
     "sync": {
       "title": "Sync clock",
-      "desc": "timedatectl NTP or ntpdate",
+      "desc": "Set the system clock from the internet (NTP)",
       "confirm": "Synchronize the system clock (NTP / ntpdate)? Requires privileges."
     },
     "docker": {
@@ -216,6 +218,7 @@
     }
   },
   "cat": {
+    "all": "All",
     "development": "Development",
     "games": "Games",
     "social": "Social",
@@ -235,10 +238,12 @@
     "personalisation": "Personalisation",
     "science": "Science",
     "security": "Security",
-    "empty": "No apps in this category yet — see the v2.0.1 backlog."
+    "empty": "No apps in this category yet."
   },
   "native": {
     "file": "File",
+    "view": "View",
+    "toggleConsole": "Toggle terminal",
     "quit": "Quit",
     "about": "About",
     "aboutItem": "About this project"
@@ -247,12 +252,20 @@
     "link": "Skip to content"
   },
   "ready": {
-    "log": "$ Carcará {version} ready.\n"
+    "log": "$ Carcará {version} ready\n"
   },
   "console": {
     "title": "Activity",
+    "windowTitle": "Carcará — activity",
     "clear": "Clear",
-    "clearAria": "Clear log"
+    "clearAria": "Clear log",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Failed",
+    "copyAria": "Copy command",
+    "resizeAria": "Drag to resize the terminal",
+    "toggleHint": "Toggle terminal (Ctrl+' · View menu)",
+    "awaitingAuth": "[info] Waiting for PolicyKit authentication (password)…\n"
   },
   "host": {
     "distro": "Distro",
@@ -265,6 +278,10 @@
   "sobre": {
     "lead": "Personal Linux workstation toolkit — installers, maintenance, and dotfiles. The 2.0 UI reuses the 1.x backends (apt → Flatpak → Snap).",
     "note": "Many scripts need root and change the system. Review before running. The author is not liable for misuse.",
+    "section": {
+      "product": "Product",
+      "host": "This host"
+    },
     "fact": {
       "product": {
         "label": "Product",
